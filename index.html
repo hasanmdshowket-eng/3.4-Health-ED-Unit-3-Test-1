@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilingual Examination: Unit 3 - Reproductive Health & Pregnancy</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Times New Roman-like feel & Thai Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+    
+    <style>
+        .academic-font {
+            font-family: 'Playfair Display', 'Georgia', 'Times New Roman', 'Sarabun', serif;
+        }
+        .bilingual-subtext {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.9em;
+        }
+        /* Custom scrollbar for premium aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-900 min-h-screen flex flex-col academic-font">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b-2 border-stone-300 py-6 px-4 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-center md:text-left">
+                <div class="text-xs uppercase tracking-widest text-stone-500 font-semibold">SMBP 3.4 • Health Education Grade 9</div>
+                <h1 class="text-3xl font-extrabold tracking-tight text-stone-900 mt-1">
+                    Unit 3: Reproductive Health & Pregnancy
+                </h1>
+                <p class="bilingual-subtext text-stone-600 font-medium">
+                    แบบทดสอบบทที่ 3: สุขภาพการเจริญพันธุ์และการตั้งครรภ์ (Bilingual Thai-English Format)
+                </p>
+            </div>
+            
+            <!-- Timer & Diagnostic Dashboard Widget -->
+            <div class="flex items-center gap-4">
+                <div class="bg-stone-100 border border-stone-300 px-4 py-2 rounded shadow-inner text-center min-w-[140px]">
+                    <div class="text-xs uppercase text-stone-500 font-bold tracking-wider">Time Remaining</div>
+                    <div id="countdown-timer" class="text-2xl font-mono font-bold text-red-700">40:00</div>
+                </div>
+                <button onclick="togglePause()" id="pause-btn" class="bg-stone-200 hover:bg-stone-300 border border-stone-400 text-stone-700 px-3 py-2 rounded transition-colors text-sm font-semibold">
+                    Pause
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation / Status Bar -->
+    <div class="bg-stone-100 border-b border-stone-200 py-3 px-4 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-stone-600">Sections:</span>
+                <div class="flex gap-1" id="section-tabs">
+                    <!-- Tabs dynamically generated -->
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-sm text-stone-600 font-semibold">
+                    Progress: <span id="progress-text" class="font-mono">0 / 45</span> (Questions Completed)
+                </div>
+                <div class="w-32 bg-stone-200 rounded-full h-2 shadow-inner">
+                    <div id="progress-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Content Area -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6 lg:p-8">
+        <!-- Student Metadata Card -->
+        <div class="bg-white border-2 border-stone-300 rounded shadow-md p-6 mb-8">
+            <h2 class="text-xl font-bold border-b border-stone-200 pb-2 mb-4 text-stone-800">Student Examination Registration / บันทึกข้อมูลผู้เข้าสอบ</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Full Name / ชื่อ-นามสกุล</label>
+                    <input type="text" id="student-name" placeholder="E.g. Somchai Srisawat" class="w-full bg-stone-50 border border-stone-300 rounded px-3 py-2 text-stone-800 focus:ring-1 focus:ring-stone-400 focus:outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Student ID / เลขประจำตัวนักเรียน</label>
+                    <input type="text" id="student-id" placeholder="E.g. G9A-0021" class="w-full bg-stone-50 border border-stone-300 rounded px-3 py-2 text-stone-800 focus:ring-1 focus:ring-stone-400 focus:outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Classroom Section / ห้องเรียน</label>
+                    <input type="text" id="student-class" placeholder="E.g. Grade 9 Bilingual" class="w-full bg-stone-50 border border-stone-300 rounded px-3 py-2 text-stone-800 focus:ring-1 focus:ring-stone-400 focus:outline-none transition-all">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Introduction Area -->
+        <div id="section-intro-card" class="bg-gradient-to-r from-stone-800 to-stone-900 text-stone-100 rounded p-6 shadow-md mb-8">
+            <h3 id="section-title-display" class="text-2xl font-bold tracking-tight">Section Loading...</h3>
+            <p id="section-desc-display" class="bilingual-subtext text-stone-300 mt-2">Section description text will load automatically.</p>
+        </div>
+
+        <!-- Question Wizard Container -->
+        <div id="questions-container" class="space-y-8">
+            <!-- Dynamic Questions Rendered Here -->
+        </div>
+
+        <!-- Form Submission Actions -->
+        <div class="mt-12 flex justify-between items-center border-t border-stone-300 pt-6">
+            <button onclick="prevSection()" id="prev-btn" class="bg-stone-200 hover:bg-stone-300 text-stone-700 px-6 py-3 border border-stone-400 rounded transition-all flex items-center gap-2 font-semibold">
+                &larr; Previous Section
+            </button>
+            <button onclick="nextSection()" id="next-btn" class="bg-stone-800 hover:bg-stone-900 text-white px-6 py-3 border border-stone-700 rounded transition-all flex items-center gap-2 font-semibold">
+                Next Section &rarr;
+            </button>
+            <button onclick="triggerSubmitConfirmation()" id="submit-btn" class="hidden bg-emerald-700 hover:bg-emerald-800 text-white px-8 py-3 rounded transition-all flex items-center gap-2 font-semibold shadow-md">
+                Submit Exam / ส่งข้อสอบ
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal for Examination Lockout & Alerts -->
+    <div id="modal-container" class="fixed inset-0 bg-stone-950/70 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white border-2 border-stone-400 rounded shadow-2xl max-w-md w-full p-6 text-center">
+            <h3 id="modal-title" class="text-2xl font-bold text-stone-900 mb-2">Notice</h3>
+            <p id="modal-body" class="bilingual-subtext text-stone-600 mb-6"></p>
+            <div class="flex justify-center gap-3" id="modal-actions">
+                <!-- Action Buttons Dynamic -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Diagnostic Grading Report Section (Hidden by Default until submit) -->
+    <div id="grading-report-section" class="max-w-6xl mx-auto p-4 md:p-6 lg:p-8 hidden">
+        <div class="bg-white border-2 border-stone-400 rounded-lg shadow-xl p-6 md:p-8">
+            <div class="text-center border-b-2 border-stone-200 pb-6 mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Official Evaluation Report</span>
+                <h2 class="text-4xl font-extrabold text-stone-900 academic-font mt-1">Individual Diagnostic Dashboard</h2>
+                <p class="bilingual-subtext text-stone-500">รายงานวิเคราะห์ผลการเรียนรู้และทักษะแห่งศตวรรษที่ 21</p>
+            </div>
+
+            <!-- Student Profile Metadata -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-stone-50 p-4 border rounded mb-8">
+                <div>
+                    <span class="text-xs uppercase text-stone-400 font-bold block">Student Name</span>
+                    <span id="report-name" class="font-bold text-stone-800">-</span>
+                </div>
+                <div>
+                    <span class="text-xs uppercase text-stone-400 font-bold block">Student ID</span>
+                    <span id="report-id" class="font-mono font-bold text-stone-800">-</span>
+                </div>
+                <div>
+                    <span class="text-xs uppercase text-stone-400 font-bold block">Class/Section</span>
+                    <span id="report-class" class="font-bold text-stone-800">-</span>
+                </div>
+                <div>
+                    <span class="text-xs uppercase text-stone-400 font-bold block">Completion Status</span>
+                    <span id="report-status" class="font-semibold text-emerald-700">Evaluated</span>
+                </div>
+            </div>
+
+            <!-- Quantitative Overview Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-stone-50 border border-stone-200 p-6 rounded-lg text-center shadow-inner">
+                    <span class="text-xs font-extrabold uppercase text-stone-500 tracking-wider">Overall Academic Score</span>
+                    <div class="text-5xl font-extrabold text-stone-900 my-2" id="score-display">0/45</div>
+                    <p class="text-sm font-semibold text-stone-600">Percentage Score: <span id="percentage-display" class="font-mono text-stone-900">0%</span></p>
+                </div>
+                <div class="bg-stone-50 border border-stone-200 p-6 rounded-lg text-center shadow-inner">
+                    <span class="text-xs font-extrabold uppercase text-stone-500 tracking-wider">Time Duration</span>
+                    <div class="text-5xl font-extrabold text-indigo-800 my-2" id="time-elapsed-display">00:00</div>
+                    <p class="text-xs font-semibold text-stone-500">Total Available Session: 40 Mins</p>
+                </div>
+                <div class="bg-stone-50 border border-stone-200 p-6 rounded-lg text-center shadow-inner">
+                    <span class="text-xs font-extrabold uppercase text-stone-500 tracking-wider">Performance Classification</span>
+                    <div class="text-3xl font-extrabold text-emerald-800 my-4" id="classification-display">Pending Evaluation</div>
+                </div>
+            </div>
+
+            <!-- Dynamic Graphical Bars representing Cognitive and Skill Mastery -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Cognitive Framework Breakdown -->
+                <div class="bg-white border rounded-lg p-6">
+                    <h4 class="text-lg font-bold border-b pb-2 mb-4 text-stone-800">1. K-S-A & Bloom's Taxonomy Mastery</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-stone-600 mb-1">
+                                <span>Remembering & Understanding (Knowledge - K)</span>
+                                <span id="bar-val-k" class="font-mono">0%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 rounded-full h-3">
+                                <div id="bar-k" class="bg-stone-700 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-stone-600 mb-1">
+                                <span>Applying & Constructing Protocols (Skills - S)</span>
+                                <span id="bar-val-s" class="font-mono">0%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 rounded-full h-3">
+                                <div id="bar-s" class="bg-indigo-700 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-stone-600 mb-1">
+                                <span>Analyzing & Evaluating Choices (Attitudes - A)</span>
+                                <span id="bar-val-a" class="font-mono">0%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 rounded-full h-3">
+                                <div id="bar-a" class="bg-emerald-700 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 21st-Century Competency Mapping -->
+                <div class="bg-white border rounded-lg p-6">
+                    <h4 class="text-lg font-bold border-b pb-2 mb-4 text-stone-800">2. 21st-Century Core Competencies</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-stone-600 mb-1">
+                                <span>Critical Analysis & Problem-Solving</span>
+                                <span id="bar-val-critical" class="font-mono">0%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 rounded-full h-3">
+                                <div id="bar-critical" class="bg-rose-700 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-stone-600 mb-1">
+                                <span>Scientific & Quantitative Reasoning</span>
+                                <span id="bar-val-scientific" class="font-mono">0%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 rounded-full h-3">
+                                <div id="bar-scientific" class="bg-amber-600 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-stone-600 mb-1">
+                                <span>Healthy Lifecycle Assessment & Well-Being</span>
+                                <span id="bar-val-health" class="font-mono">0%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 rounded-full h-3">
+                                <div id="bar-health" class="bg-blue-600 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject-Specific Topic Analytics Table -->
+            <div class="border rounded-lg overflow-hidden mb-8">
+                <table class="w-full text-left text-xs md:text-sm">
+                    <thead class="bg-stone-800 text-stone-100 uppercase tracking-wider font-bold">
+                        <tr>
+                            <th class="p-4">Sub-Topic Domains / ขอบข่ายเนื้อหารายหัวข้อ</th>
+                            <th class="p-4 text-center">Score / คะแนน</th>
+                            <th class="p-4 text-center">Mastery Rate / ร้อยละ</th>
+                            <th class="p-4">Status Recommendation / คำแนะนำเบื้องต้น</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-200" id="topic-performance-rows">
+                        <!-- Filled by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Qualitative Professional Diagnoses / Text Feedback -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-stone-50 border border-stone-200 p-5 rounded">
+                    <h5 class="font-extrabold text-stone-800 uppercase text-xs mb-2">Core Strengths / จุดแข็งที่แสดงออก</h5>
+                    <p id="feedback-strengths" class="bilingual-subtext text-stone-600 text-sm leading-relaxed"></p>
+                </div>
+                <div class="bg-stone-50 border border-stone-200 p-5 rounded">
+                    <h5 class="font-extrabold text-stone-800 uppercase text-xs mb-2">Identified Vulnerabilities / จุดที่ควรปรับปรุง</h5>
+                    <p id="feedback-weaknesses" class="bilingual-subtext text-stone-600 text-sm leading-relaxed"></p>
+                </div>
+                <div class="bg-stone-50 border border-stone-200 p-5 rounded">
+                    <h5 class="font-extrabold text-stone-800 uppercase text-xs mb-2">Strategic Learning Actions / แผนพัฒนาความรู้</h5>
+                    <p id="feedback-roadmap" class="bilingual-subtext text-stone-600 text-sm leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Call-to-action Action Bar (Print, Review Wrong Answers, Restart) -->
+            <div class="flex flex-wrap justify-center gap-4 border-t pt-6">
+                <button onclick="window.print()" class="bg-stone-800 hover:bg-stone-900 text-white px-6 py-2.5 rounded font-semibold text-sm transition-all flex items-center gap-2 shadow-sm">
+                    Print Report / บันทึกรายงานการสอบ
+                </button>
+                <button onclick="revealDetailedAnswers()" id="answers-toggle-btn" class="bg-stone-200 hover:bg-stone-300 border border-stone-400 text-stone-700 px-6 py-2.5 rounded font-semibold text-sm transition-all">
+                    Show Wrong Responses / ตรวจสอบความถูกต้องรายข้อ
+                </button>
+            </div>
+
+            <!-- Detailed Corrective Section -->
+            <div id="detailed-answers-section" class="mt-8 border-t border-stone-200 pt-8 hidden">
+                <h4 class="text-xl font-bold text-stone-900 mb-4">Detailed Question Review / เฉลยคำตอบและวิเคราะห์ข้อบกพร่อง</h4>
+                <div id="wrong-answers-list" class="space-y-6">
+                    <!-- Javascript populates -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Information -->
+    <footer class="bg-stone-900 text-stone-400 text-xs py-8 mt-12 border-t-2 border-stone-800 px-4">
+        <div class="max-w-6xl mx-auto text-center space-y-2">
+            <p>© 2026 Bilingual Education Initiative. Built under the K-S-A Educational Assessment Framework.</p>
+            <p class="bilingual-subtext text-stone-500">All data generated locally. Content adapted from Grade 9 Secondary Health and Well-Being National Curriculum Standards.</p>
+        </div>
+    </footer>
+
+    <!-- Global JS Scripting and Logic Structure -->
+    <script>
+        // Full Dataset of 45 highly customized Questions directly aligned with the PDF/PPT resources
+        const examQuestions = [
+            // ================= SECTION 1: FOUNDATIONS OF REPRODUCTIVE HEALTH (1-10) =================
+            {
+                id: 1,
+                section: 1,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Dimensions of Well-being",
+                question_en: "Which of the following describes the core textbook definition of Reproductive Health (สุขภาพการเจริญพันธุ์)?",
+                question_th: "ข้อใดอธิบายคำจำกัดความหลักของ 'สุขภาพการเจริญพันธุ์' ตามคู่มือการเรียนรู้ได้ถูกต้องที่สุด",
+                options: [
+                    { key: "A", text_en: "The ability to participate safely in high-intensity sports and strenuous aerobic workouts.", text_th: "ความสามารถในการออกกำลังกายแบบแอโรบิกและการเล่นกีฬาผาดโผนได้อย่างปลอดภัย" },
+                    { key: "B", text_en: "The physical and mental ability of males and females to reproduce, including healthy sexual development, prenatal care, safe childbirth, and sexual equality.", text_th: "ความสามารถทางร่างกายและจิตใจของชายและหญิงในการสืบพันธุ์ รวมถึงการพัฒนาทางเพศ สุขภาพขณะตั้งครรภ์ การคลอดบุตรที่ปลอดภัย และความเท่าเทียมทางเพศ" },
+                    { key: "C", text_en: "The active avoidance of marriage and family planning until late middle-age to maximize monetary assets.", text_th: "การหลีกเลี่ยงการแต่งงานและการวางแผนครอบครัวจนกว่าจะถึงวัยกลางคนเพื่อรักษาผลประโยชน์ทางการเงิน" },
+                    { key: "D", text_en: "The complete self-isolation of individuals during their prime fertile years to avoid transmissible bacterial pathologies.", text_th: "การแยกตัวอย่างสมบูรณ์ในช่วงวัยเจริญพันธุ์เพื่อหลีกเลี่ยงการติดเชื้อแบคทีเรียจากผู้อื่น" }
+                ],
+                correct: "B",
+                explanation_en: "According to slide 3, Reproductive Health represents both the physical and mental capacities of males and females to reproduce, covering sexual development, prenatal care, safe delivery, and gender equality.",
+                explanation_th: "อ้างอิงจากสไลด์ที่ 3 สุขภาพการเจริญพันธุ์เป็นความสามารถทางกายและใจของทั้งสองเพศ ครอบคลุมการพัฒนาทางเพศ การฝากครรภ์ การคลอดบุตร และความเท่าเทียม"
+            },
+            {
+                id: 2,
+                section: 1,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Dimensions of Well-being",
+                question_en: "Reproductive health is said to cover happiness across 'Five Dimensions of Well-being'. If a student maintains robust physical health but experiences severe mental anxiety due to societal stigma about sexual growth, which dimensions are unbalanced?",
+                question_th: "สุขภาพการเจริญพันธุ์ครอบคลุมสุขภาวะ 5 มิติ หากนักเรียนมีสุขภาพร่างกายที่แข็งแรงแต่มีความวิตกกังวลอย่างรุนแรงเนื่องจากการถูกตีตราทางสังคมเกี่ยวกับพัฒนาการทางเพศ มิติใดบ้างที่ขาดความสมดุล",
+                options: [
+                    { key: "A", text_en: "Only the Spiritual dimension.", text_th: "มิติจิตวิญญาณเพียงอย่างเดียวเท่านั้น" },
+                    { key: "B", text_en: "Physical and Spiritual dimensions.", text_th: "มิติกายภาพและมิติจิตวิญญาณ" },
+                    { key: "C", text_en: "Mental, Emotional, and Social dimensions.", text_th: "มิติจิตใจ มิติอารมณ์ และมิติสังคม" },
+                    { key: "D", text_en: "The Environmental and Financial dimensions exclusively.", text_th: "มิติสิ่งแวดล้อมและมิติการเงินแต่เพียงอย่างเดียว" }
+                ],
+                correct: "C",
+                explanation_en: "Neglecting mental anxiety and social stigma directly damages the mental, emotional, and social dimensions of complete well-being, proving all 5 dimensions are deeply interconnected.",
+                explanation_th: "ความวิตกกังวลและความกดดันทางสังคมกระทบต่อจิตใจ อารมณ์ และสังคม ซึ่งตอกย้ำว่ามิติทั้ง 5 มีความเชื่อมโยงถึงกันอย่างลึกซึ้ง"
+            },
+            {
+                id: 3,
+                section: 1,
+                bloom: "Applying",
+                ksa: "Skills",
+                competency: "Critical Analysis",
+                topic: "Adolescent Health",
+                question_en: "During adolescence (วัยรุ่น), secondary sexual characteristics emerge rapidly. Which response demonstrates an emotionally mature and healthy behavior for a teenager undergoing physical transition?",
+                question_th: "ในช่วงวัยรุ่นจะเกิดการเปลี่ยนแปลงของลักษณะทางเพศสำรองอย่างรวดเร็ว พฤติกรรมใดแสดงออกถึงวุฒิภาวะทางอารมณ์และการดูแลสุขภาพที่เหมาะสมที่สุดต่อการเปลี่ยนผ่านดังกล่าว",
+                options: [
+                    { key: "A", text_en: "Suppressing emotional anxiety by withdrawing from academic and peer networks.", text_th: "เก็บซ่อนความวิตกกังวลไว้โดยการปลีกตัวออกจากสังคมและกิจกรรมการเรียน" },
+                    { key: "B", text_en: "Skepticism of medically accurate literature while using commercial cosmetic hormonal drugs without guidance.", text_th: "การไม่เชื่อข้อมูลทางการแพทย์แล้วหันไปซื้อยาฮอร์โมนหรือเครื่องสำอางแผงลอยมาใช้โดยปราศจากคำแนะนำ" },
+                    { key: "C", text_en: "Embracing scientific changes, maintaining good personal hygiene, and seeking guidance from trusted, educated adults.", text_th: "การยอมรับความเปลี่ยนแปลงตามหลักการวิทยาศาสตร์ รักษาความสะอาดของร่างกาย และปรึกษาผู้ใหญ่ที่น่าเชื่อถือและได้รับการศึกษา" },
+                    { key: "D", text_en: "Denying that any hormonal transformations are occurring and avoiding regular bathing.", text_th: "ปฏิเสธความจริงว่าฮอร์โมนกำลังเปลี่ยนไปและหลีกเลี่ยงการอาบน้ำตามปกติ" }
+                ],
+                correct: "C",
+                explanation_en: "Healthy adolescent adaptation requires adjusting behavior based on scientifically sound processes and communicating openly with teachers, parents, or counselors.",
+                explanation_th: "การปรับตัวของวัยรุ่นที่เหมาะสมคือเข้าใจกระบวนการทางวิทยาศาสตร์และเปิดใจพูดคุยกับผู้ใหญ่หรือที่ปรึกษาที่ไว้ใจได้"
+            },
+            {
+                id: 4,
+                section: 1,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Elements of Reproductive Health",
+                question_en: "Slide 6 outlines 'Nine Elements of Reproductive Health'. Which domain focuses directly on preventing, testing, and treating HIV/AIDS and other sexually transmitted infections?",
+                question_th: "สไลด์หน้า 6 ระบุถึง 'องค์ประกอบ 9 ประการของสุขภาพการเจริญพันธุ์' ข้อใดเป็นโดเมนหลักที่พุ่งเป้าไปที่การป้องกัน การตรวจหาโรค และการรักษาเอดส์และโรคติดต่อทางเพศสัมพันธ์",
+                options: [
+                    { key: "A", text_en: "Post-Reproductive Age Care (วัยหลังเจริญพันธุ์)", text_th: "การดูแลวัยหลังเจริญพันธุ์หรือวัยหมดประจำเดือน" },
+                    { key: "B", text_en: "Infertility Mitigation (การแก้ไขภาวะมีบุตรยาก)", text_th: "การบำบัดรักษาและบรรเทาภาวะมีบุตรยาก" },
+                    { key: "C", text_en: "AIDS & STDs (เอดส์และโรคติดต่อทางเพศสัมพันธ์)", text_th: "เอดส์และโรคติดต่อทางเพศสัมพันธ์ (AIDS & STDs)" },
+                    { key: "D", text_en: "Reproductive Oncology (มะเร็งระบบสืบพันธุ์)", text_th: "มะเร็งระบบสืบพันธุ์และเนื้องอกวิทยา" }
+                ],
+                correct: "C",
+                explanation_en: "The element labeled 'AIDS & STDs' is designed for early clinical interventions, testing, and proactive education to reduce sexually transmitted transmission.",
+                explanation_th: "องค์ประกอบเรื่อง 'เอดส์และโรคติดต่อทางเพศสัมพันธ์' เน้นไปที่การคัดกรอง การให้ความรู้ และการรักษาเพื่อยับยั้งการระบาดในวงกว้าง"
+            },
+            {
+                id: 5,
+                section: 1,
+                bloom: "Analyzing",
+                ksa: "Attitudes",
+                competency: "Critical Analysis",
+                topic: "Elements of Reproductive Health",
+                question_en: "Why is the study of 'Reproductive Cancers' (มะเร็งระบบสืบพันธุ์) classified as a direct element of lifetime reproductive health?",
+                question_th: "ทำไมการศึกษาและการคัดกรอง 'มะเร็งระบบสืบพันธุ์' จึงจัดเป็นองค์ประกอบโดยตรงของระบบสาธารณสุขการเจริญพันธุ์ตลอดช่วงชีวิต",
+                options: [
+                    { key: "A", text_en: "Because they exclusively occur during fetal development in the first trimester.", text_th: "เพราะโรคมะเร็งกลุ่มนี้จะเกิดขึ้นเฉพาะในช่วงพัฒนาการของตัวอ่อนในไตรมาสแรกเท่านั้น" },
+                    { key: "B", text_en: "Because early detection through regular screening radically increases survival rates and preserves reproductive integrity.", text_th: "เพราะการตรวจคัดกรองตั้งแต่ระยะแรกเริ่มช่วยเพิ่มอัตรารอดชีวิตและช่วยรักษาประสิทธิภาพการทำงานของระบบสืบพันธุ์อย่างมีนัยสำคัญ" },
+                    { key: "C", text_en: "Because these cancers are caused only by poor physical athletic training during high school.", text_th: "เพราะมะเร็งเหล่านี้มีสาเหตุมาจากการละเลยการฝึกซ้อมกีฬาหนักในช่วงมัธยมปลายเท่านั้น" },
+                    { key: "D", text_en: "Because they are fully infectious airborne particles that can be prevented via face masks.", text_th: "เพราะมะเร็งดังกล่าวเป็นโรคติดต่อทางอากาศที่สามารถป้องกันได้ง่ายด้วยหน้ากากอนามัย" }
+                ],
+                correct: "B",
+                explanation_en: "Early diagnostic interventions for cancers like cervical or testicular cancer can save patients' lives and maintain future fertile viability, making screening an essential lifetime element.",
+                explanation_th: "การตรวจคัดกรองตั้งแต่ระยะแรก (เช่น มะเร็งปากมดลูก) ช่วยเพิ่มโอกาสรอดชีวิตและรักษาศักยภาพการเจริญพันธุ์เอาไว้ได้"
+            },
+            {
+                id: 6,
+                section: 1,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Elements of Reproductive Health",
+                question_en: "At what age range does the 'Post-Reproductive Age' (วัยหมดประจำเดือน) typically manifest in women, and what characterizes this physiological shift?",
+                question_th: "โดยทั่วไป 'วัยหมดประจำเดือน' (Post-Reproductive Age) จะเกิดขึ้นในช่วงอายุใดในสตรี และมีลักษณะทางสรีรวิทยาอย่างไร",
+                options: [
+                    { key: "A", text_en: "Ages 15-19; characterized by rapid physical growth and peak fertility.", text_th: "อายุ 15-19 ปี; มีการเจริญเติบโตทางร่างกายและมีอัตราการเจริญพันธุ์สูงสุด" },
+                    { key: "B", text_en: "Ages 20-29; marked by minimal complication rates during childbirth.", text_th: "อายุ 20-29 ปี; มีอัตราการเกิดภาวะแทรกซ้อนต่ำที่สุดขณะคลอดบุตร" },
+                    { key: "C", text_en: "Ages 45-50; characterized by the cessation of menstruation and decreased sex hormone production.", text_th: "อายุ 45-50 ปี; รังไข่หยุดผลิตไข่ ประจำเดือนสิ้นสุดลงถาวร และการผลิตฮอร์โมนเพศลดลง" },
+                    { key: "D", text_en: "Ages 75+; when the body undergoes genetic replication acceleration.", text_th: "อายุ 75 ปีขึ้นไป; ร่างกายจะเข้าสู่สภาวะเร่งกระบวนการจำลองรหัสพันธุกรรม" }
+                ],
+                correct: "C",
+                explanation_en: "As defined in slide 6, the post-reproductive phase occurs around age 45-50, requiring specialized physical and psychological support during the natural hormone reduction.",
+                explanation_th: "ตามสไลด์ที่ 6 วัยหมดประจำเดือนมักเริ่มเมื่ออายุประมาณ 45-50 ปี ร่างกายจะลดการผลิตฮอร์โมนเพศและสิ้นสุดการมีประจำเดือน"
+            },
+            {
+                id: 7,
+                section: 1,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Dimensions of Well-being",
+                question_en: "Which dimension of well-being in reproductive health involves understanding ethical behaviors, respecting bodily autonomy, and having personal integrity in intimate partnerships?",
+                question_th: "มิติสุขภาวะด้านใดที่ครอบคลุมถึงความเข้าใจพฤติกรรมที่มีจริยธรรม การเคารพในสิทธิเหนือร่างกายตนเอง และการมีเกียรติในฐานะหุ้นส่วนชีวิต",
+                options: [
+                    { key: "A", text_en: "The Spiritual dimension (จิตวิญญาณ).", text_th: "มิติจิตวิญญาณ (Spiritual)" },
+                    { key: "B", text_en: "The Financial dimension exclusively.", text_th: "มิติด้านการเงินและการคลังเท่านั้น" },
+                    { key: "C", text_en: "The Physical dimension only.", text_th: "มิติกายภาพเพียงอย่างเดียว" },
+                    { key: "D", text_en: "The Climatic dimension.", text_th: "มิติด้านการเปลี่ยนแปลงสภาพภูมิอากาศ" }
+                ],
+                correct: "A",
+                explanation_en: "The spiritual dimension covers personal integrity, respect for ethics, values, and mutual emotional alignment within intimate human bonds.",
+                explanation_th: "มิติจิตวิญญาณเกี่ยวข้องกับเกียรติยศ จริยธรรม ค่านิยม และความเคารพซึ่งกันและกันในความสัมพันธ์ที่ใกล้ชิด"
+            },
+            {
+                id: 8,
+                section: 1,
+                bloom: "Analyzing",
+                ksa: "Attitudes",
+                competency: "Critical Analysis",
+                topic: "Dimensions of Well-being",
+                question_en: "Why is complete sexual equality (ความเท่าเทียมทางเพศ) highlighted as an indispensable pillar in reproductive health frameworks?",
+                question_th: "ทำไม 'ความเท่าเทียมทางเพศ' จึงได้รับการเน้นย้ำว่าเป็นเสาหลักที่ขาดไม่ได้ในกรอบแนวคิดสุขภาพการเจริญพันธุ์",
+                options: [
+                    { key: "A", text_en: "It guarantees that both males and females receive free athletic gym memberships.", text_th: "เพื่อรับประกันว่าทั้งชายและหญิงจะได้รับการออกกำลังกายฟรีในยิม" },
+                    { key: "B", text_en: "It prevents reproductive decisions from being unilaterally forced, reducing abuse, and allowing mutual planning.", text_th: "เพื่อป้องกันไม่ให้การตัดสินใจด้านการสืบพันธุ์ถูกบังคับแต่เพียงฝ่ายเดียว ช่วยลดการล่วงละเมิด และช่วยให้เกิดการวางแผนร่วมกันอย่างสร้างสรรค์" },
+                    { key: "C", text_en: "It removes all genetic screening requirements before clinical marriages occur.", text_th: "เพื่อลดขั้นตอนและขจัดการตรวจพันธุกรรมที่จำเป็นก่อนจดทะเบียนสมรส" },
+                    { key: "D", text_en: "It mandates that both partners must pursue identical vocational career tracks.", text_th: "เพื่อบังคับให้คู่สมรสต้องประกอบอาชีพประเภทเดียวกันและสายงานเดียวกัน" }
+                ],
+                correct: "B",
+                explanation_en: "Gender equality guarantees safe decision-making, respects individual bodily autonomy, and eliminates gender-based violence or coerced pregnancies.",
+                explanation_th: "ความเท่าเทียมทางเพศช่วยยืนยันสิทธิ์ในการตัดสินใจ ลดการข่มขู่คุกคาม และสนับสนุนการวางแผนครอบครัวโดยความยินยอมของทั้งสองฝ่าย"
+            },
+            {
+                id: 9,
+                section: 1,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Adolescent Health",
+                question_en: "If a school curriculum fails to offer thorough Sex Education (เพศศึกษา), what are the statistical societal outcomes according to slide 6 and slide 12?",
+                question_th: "หากหลักสูตรของโรงเรียนล้มเหลวในการสอน 'เพศศึกษา' อย่างครอบคลุม ผลลัพธ์ทางสังคมที่จะเกิดขึ้นตามหลักฐานทางสถิติในสไลด์ที่ 6 และ 12 คืออะไร",
+                options: [
+                    { key: "A", text_en: "An increase in overall biological fertility rates during advanced post-reproductive ages.", text_th: "การเพิ่มขึ้นของอัตราการเจริญพันธุ์ทางชีววิทยาในผู้ที่หมดประจำเดือนไปแล้ว" },
+                    { key: "B", text_en: "Higher rates of unplanned teenage pregnancies, elevated STD transmission, and dangerous self-induced clinical procedures.", text_th: "อัตราการตั้งครรภ์ไม่พึงประสงค์ในวัยรุ่นที่สูงขึ้น การกระจายของโรคติดต่อทางเพศสัมพันธ์ และการยุติการตั้งครรภ์ที่ไม่ปลอดภัย" },
+                    { key: "C", text_en: "Complete eradication of genetic mutations like Thalassemia before marriages.", text_th: "การกำจัดความผิดปกติทางพันธุกรรม เช่น โรคธาลัสซีเมีย ให้หมดไปจากสังคมได้อย่างถาวร" },
+                    { key: "D", text_en: "An instant boost in global economic family safety parameters.", text_th: "ความเจริญรุ่งเรืองทางเศรษฐกิจที่เพิ่มขึ้นในระดับครอบครัวโดยทันที" }
+                ],
+                correct: "B",
+                explanation_en: "Lack of sex education limits crucial information, leading directly to higher teenage pregnancies, untreated STDs, and elevated health risks for young mothers.",
+                explanation_th: "การขาดเพศศึกษาทำให้นักเรียนเข้าไม่ถึงข้อมูล ส่งผลให้อัตราการท้องในวัยรุ่น โรคติดต่อทางเพศสัมพันธ์ และความเสี่ยงต่อชีวิตพุ่งสูงขึ้น"
+            },
+            {
+                id: 10,
+                section: 1,
+                bloom: "Applying",
+                ksa: "Skills",
+                competency: "Critical Analysis",
+                topic: "Dimensions of Well-being",
+                question_en: "A teenage student is feeling highly stressed (อารมณ์แปรปรวน) due to academic workloads and hormonal changes. Applying reproductive health integration, how can this student best restore emotional equilibrium?",
+                question_th: "นักเรียนกำลังเผชิญหน้ากับความตึงเครียดอย่างรุนแรงเนื่องจากการเรียนและการเปลี่ยนแปลงของฮอร์โมน เพื่อฟื้นฟูสุขภาวะทางอารมณ์ นักเรียนคนนี้ควรปฏิบัติตามข้อใดจึงจะเหมาะสมที่สุด",
+                options: [
+                    { key: "A", text_en: "By taking non-prescribed sedatives from illegal online pharmacies.", text_th: "ซื้อยานอนหลับหรือยาคลายเครียดจากร้านค้าออนไลน์ที่ไม่ได้รับอนุญาต" },
+                    { key: "B", text_en: "By isolating completely and consuming high amounts of alcoholic beverages.", text_th: "กักขังตนเองให้อยู่โดดเดี่ยวและเลือกดื่มเครื่องดื่มแอลกอฮอล์ปริมาณมาก" },
+                    { key: "C", text_en: "Engaging in regular physical activity, practicing mindfulness, and expressing concerns to school guidance counselors.", text_th: "ออกกำลังกายอย่างเหมาะสม ฝึกสติ และพูดคุยปรึกษากับครูแนะแนวประจำโรงเรียน" },
+                    { key: "D", text_en: "By dropping out of educational tracks to eliminate all tests.", text_th: "ลาออกจากระบบการศึกษาทันทีเพื่อตัดปัญหาความตึงเครียดจากการสอบ" }
+                ],
+                correct: "C",
+                explanation_en: "Emotional and mental balance is achieved through productive behaviors: exercise, mindfulness, and seeking counseling, avoiding self-medication.",
+                explanation_th: "การฟื้นฟูมิติอารมณ์และจิตใจทำได้โดยการออกกำลังกาย ฝึกทำจิตใจให้สงบ และปรึกษาครูแนะแนวหรือแพทย์ผู้เชี่ยวชาญ"
+            },
+
+            // ================= SECTION 2: FAMILY PLANNING & CONCEPTION (11-20) =================
+            {
+                id: 11,
+                section: 2,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Family Planning",
+                question_en: "According to slide 4, what is the fundamental purpose of 'Family Planning' (การวางแผนครอบครัว)?",
+                question_th: "ตามที่ระบุในสไลด์ที่ 4 จุดประสงค์พื้นฐานของการวางแผนครอบครัวคือข้อใด",
+                options: [
+                    { key: "A", text_en: "To restrict all marriages until financial assets reach a minimum of 10 million baht.", text_th: "การจำกัดสิทธิ์การแต่งงานจนกว่าจะมีฐานะทางการเงินถึง 10 ล้านบาท" },
+                    { key: "B", text_en: "To decide the number of children, their sex, and birth spacing so each child receives proper nurturing and development.", text_th: "การเตรียมพร้อมสำหรับการแต่งงาน กำหนดจำนวนบุตร เพศ และระยะห่างในการมีบุตร เพื่อให้เด็กได้รับการเลี้ยงดูอย่างทั่วถึงและมีพัฒนาการที่ดี" },
+                    { key: "C", text_en: "To legally mandate that all children must study science and engineering careers.", text_th: "การบังคับใช้กฎหมายให้บุตรทุกคนต้องเรียนในสาขาวิทยาศาสตร์หรือวิศวกรรมศาสตร์เท่านั้น" },
+                    { key: "D", text_en: "To choose specific cosmetic traits like eye color and athletic traits via laboratory modifications.", text_th: "การเลือกปรับแต่งลักษณะภายนอก เช่น สีตา หรือทักษะการกีฬาผ่านการตัดต่อยีนในห้องทดลอง" }
+                ],
+                correct: "B",
+                explanation_en: "Slide 4 defines family planning as preparing families for marriage, pregnancy, and child-rearing. The goal is selecting birth timing, numbers, and spacing for healthy growth.",
+                explanation_th: "การวางแผนครอบครัวมีเป้าหมายเพื่อช่วยให้คู่รักเลือกจำนวน ระยะห่าง และความพร้อมในการมีบุตร เพื่อสุขอนามัยที่ดีของทั้งแม่และลูก"
+            },
+            {
+                id: 12,
+                section: 2,
+                bloom: "Applying",
+                ksa: "Skills",
+                competency: "Critical Analysis",
+                topic: "Family Planning",
+                question_en: "A newly married couple wants to start a family. What is the very first step they must complete under the '3-Step Process of Family Planning' described in Slide 4?",
+                question_th: "คู่สมรสใหม่ต้องการสร้างครอบครัวและมีบุตร ขั้นตอนแรกสุดที่พวกเขาต้องปฏิบัติเพื่อความปลอดภัยตาม 'กระบวนการ 3 ขั้นตอนของการวางแผนครอบครัว' คือข้อใด",
+                options: [
+                    { key: "A", text_en: "Purchase immediate school tuition insurance bonds.", text_th: "การซื้อตราสารประกันการศึกษาล่วงหน้าให้ลูกทันที" },
+                    { key: "B", text_en: "Choose appropriate contraception method after two births have occurred.", text_th: "การเลือกคุมกำเนิดหลังจากที่คลอดบุตรไปแล้วสองคน" },
+                    { key: "C", text_en: "Undergo a Medical Checkup Before Marriage to screen for genetic and infectious conditions.", text_th: "การตรวจสุขภาพก่อนแต่งงานเพื่อคัดกรองโรคทางพันธุกรรมและโรคติดต่อที่ส่งต่อถึงลูกได้" },
+                    { key: "D", text_en: "Relocate to a foreign nation with lower environmental pollution rates immediately.", text_th: "การย้ายถิ่นฐานไปอาศัยในต่างประเทศเพื่อลดปัญหามลภาวะ" }
+                ],
+                correct: "C",
+                explanation_en: "Step 1 of the family planning process is a pre-marriage medical checkup to screen for infectious diseases (like HIV, Syphilis) and genetic diseases (like Thalassemia).",
+                explanation_th: "ขั้นตอนแรกคือการตรวจสุขภาพก่อนแต่งงานเพื่อลดความเสี่ยงจากการส่งผ่านโรคติดต่อและโรคทางพันธุกรรม เช่น โรคเลือดจางธาลัสซีเมีย"
+            },
+            {
+                id: 13,
+                section: 2,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Pregnancy Physiology",
+                question_en: "Which biological mechanism describes how human pregnancy begins?",
+                question_th: "กลไกทางชีววิทยาข้อใดอธิบายจุดเริ่มต้นของการตั้งครรภ์ในมนุษย์ได้อย่างถูกต้อง",
+                options: [
+                    { key: "A", text_en: "A single egg cell duplicates itself inside the fallopian tubes without any external stimulus.", text_th: "เซลล์ไข่เดี่ยวทำการจำลองตัวเองและเจริญเติบโตโดยไม่ต้องพึ่งพาเซลล์อสุจิ" },
+                    { key: "B", text_en: "A male sperm fertilizes a female egg cell, and the fertilized egg implants in the uterus.", text_th: "เซลล์อสุจิของเพศชายปฏิสนธิกับเซลล์ไข่ของเพศหญิง จากนั้นไข่ที่ได้รับการผสมจะไปฝังตัวที่ผนังมดลูก" },
+                    { key: "C", text_en: "The mother consumes special prenatal vitamins that directly trigger cellular mitosis in the ovaries.", text_th: "มารดารับประทานวิตามินบำรุงครรภ์แล้วกระตุ้นให้เกิดการแบ่งเซลล์รังไข่กลายเป็นตัวอ่อนทันที" },
+                    { key: "D", text_en: "A sperm cell directly implants in the stomach wall, skipping the uterus.", text_th: "เซลล์อสุจิฝังตัวโดยตรงที่ผนังกระเพาะอาหารโดยไม่ผ่านมดลูก" }
+                ],
+                correct: "B",
+                explanation_en: "Slide 7 shows pregnancy begins when a sperm fertilizes an egg cell. This fertilized egg then implants in the uterine wall to grow into an embryo and fetus.",
+                explanation_th: "การตั้งครรภ์เริ่มขึ้นเมื่ออสุจิของฝ่ายชายปฏิสนธิกับไข่ของฝ่ายหญิง จากนั้นไข่ที่ผสมแล้วจึงฝังตัวในโพรงมดลูกเพื่อเจริญเป็นทารกต่อไป"
+            },
+            {
+                id: 14,
+                section: 2,
+                bloom: "Analyzing",
+                ksa: "Skills",
+                competency: "Critical Analysis",
+                topic: "Family Planning",
+                question_en: "If a family skips Step 2 of Family Planning ('Assess Health & Finances') and has three rapid, unplanned pregnancies, what risks do they face?",
+                question_th: "หากครอบครัวละเลยขั้นตอนที่ 2 ของการวางแผนครอบครัว ('ประเมินสุขภาพและการเงิน') และปล่อยให้ตั้งครรภ์ถี่ถึง 3 ครั้งโดยไม่มีการวางแผน ความเสี่ยงหลักที่จะเกิดขึ้นคืออะไร",
+                options: [
+                    { key: "A", text_en: "Sudden increase in genetic mutation defenses.", text_th: "ร่างกายของลูกจะต้านทานการกลายพันธุ์ทางพันธุกรรมได้ดีขึ้นอย่างกะทันหัน" },
+                    { key: "B", text_en: "Severe maternal physical exhaustion and potential financial inability to support the children's developmental needs.", text_th: "ภาวะทรุดโทรมทางร่างกายของแม่จากการตั้งครรภ์ติดต่อกัน และความตึงเครียดทางการเงินจนอาจเลี้ยงดูบุตรได้ไม่ดีพอ" },
+                    { key: "C", text_en: "The guaranteed birth of identical triplets.", text_th: "การันตีว่าจะได้บุตรแฝดสามที่มีรหัสพันธุกรรมเหมือนกันทุกประการ" },
+                    { key: "D", text_en: "An automatic increase in commercial real estate ownership rates.", text_th: "อัตราการได้ครอบครองที่ดินและอสังหาริมทรัพย์เพิ่มขึ้นโดยอัตโนมัติ" }
+                ],
+                correct: "B",
+                explanation_en: "Financial and physical evaluation ensures the mother's body is fully recovered and the family budget supports nutritious food, medical care, and education.",
+                explanation_th: "การไม่เว้นระยะคลอดและไม่ประเมินความพร้อมทางการเงินส่งผลต่อร่างกายมารดาโดยตรงและลดคุณภาพชีวิตในการดูแลลูก"
+            },
+            {
+                id: 15,
+                section: 2,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Pregnancy Physiology",
+                question_en: "How many weeks after a missed period do the very first clinical biological signs of pregnancy usually appear?",
+                question_th: "โดยปกติ สัญญาณแรกเริ่มของการตั้งครรภ์ทางชีววิทยามักปรากฏขึ้นภายในกี่สัปดาห์หลังจากประจำเดือนขาด",
+                options: [
+                    { key: "A", text_en: "Within 2 to 4 weeks.", text_th: "ภายในระยะเวลา 2 ถึง 4 สัปดาห์" },
+                    { key: "B", text_en: "After 24 weeks only.", text_th: "หลังจากสัปดาห์ที่ 24 เป็นต้นไปเท่านั้น" },
+                    { key: "C", text_en: "Exactly 40 weeks.", text_th: "ครบกำหนด 40 สัปดาห์พอดี" },
+                    { key: "D", text_en: "Within the first 24 hours of intercourse.", text_th: "ภายใน 24 ชั่วโมงแรกหลังการปฏิสนธิ" }
+                ],
+                correct: "A",
+                explanation_en: "According to Slide 7, initial signs such as minor nausea, breast tenderness, and hormonal instability usually present within 2-4 weeks after a missed period.",
+                explanation_th: "ข้อมูลจากสไลด์ที่ 7 ระบุว่าอาการเหนื่อยง่าย เจ็บเต้านม และอารมณ์แปรปรวนเริ่มเกิดขึ้นใน 2-4 สัปดาห์แรกหลังประจำเดือนขาด"
+            },
+            {
+                id: 16,
+                section: 2,
+                bloom: "Analyzing",
+                ksa: "Skills",
+                competency: "Scientific Reasoning",
+                topic: "Pregnancy Physiology",
+                question_en: "Why is a missed period (ประจำเดือนขาด) a primary sign of pregnancy, biologically speaking?",
+                question_th: "ในทางสรีรวิทยาและชีววิทยา ทำไม 'การขาดประจำเดือน' จึงถือเป็นสัญญาณเตือนหลักว่าเกิดการตั้งครรภ์ขึ้นแล้ว",
+                options: [
+                    { key: "A", text_en: "The blood has relocated entirely to form the umbilical cord tissues.", text_th: "เลือดทั้งหมดถูกเปลี่ยนทิศทางเพื่อสร้างเป็นสายสะดือ" },
+                    { key: "B", text_en: "Because progesterone and estrogen levels remain elevated to maintain the rich uterine lining for embryo implantation, stopping the menstrual cycle.", text_th: "ระดับฮอร์โมนโปรเจสเตอโรนและเอสโตรเจนยังคงสูงอยู่เพื่อรักษาเยื่อบุโพรงมดลูกให้ตัวอ่อนฝังตัว ส่งผลให้เยื่อบุหลุดลอกมาเป็นประจำเดือนไม่ได้" },
+                    { key: "C", text_en: "Because the stomach completely ceases digestion processes during conception.", text_th: "เพราะระบบการย่อยอาหารจะหยุดชะงักลงโดยสิ้นเชิงเมื่อมีตัวอ่อนฝังตัว" },
+                    { key: "D", text_en: "Because sperm cells destroy all existing egg follicles permanently.", text_th: "เพราะเซลล์อสุจิเข้าทำลายไข่ใบอื่นในรังไข่จนหมดสิ้นชั่วกัลปาวสาน" }
+                ],
+                correct: "B",
+                explanation_en: "During pregnancy, the uterine lining must be preserved to nourish the growing embryo. Elevated hormone levels prevent the lining from shedding, stopping menstruation.",
+                explanation_th: "เมื่อเกิดการปฏิสนธิ ร่างกายจะหลั่งฮอร์โมนเพื่อประคองครรภ์ ทำให้เยื่อบุโพรงมดลูกไม่หลุดลอกออกมาเป็นประจำเดือน"
+            },
+            {
+                id: 17,
+                section: 2,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Family Planning",
+                question_en: "If a couple is physically and financially prepared for a child, but wishes to wait exactly two years before trying, what is their correct family-planning course of action?",
+                question_th: "หากคู่สมรสมีความพร้อมด้านร่างกายและฐานะ แต่ต้องการเว้นระยะเวลา 2 ปี ก่อนมีบุตรคนแรก การปฏิบัติตัวตามหลักการวางแผนครอบครัวที่ถูกต้องคืออะไร",
+                options: [
+                    { key: "A", text_en: "Avoiding marriage and living completely separate lives.", text_th: "การหลีกเลี่ยงการจดทะเบียนสมรสและแยกย้ายกันไปใช้ชีวิตคนละที่" },
+                    { key: "B", text_en: "Consuming low-quality diet plans to reduce physical reproductive capacity.", text_th: "รับประทานอาหารที่ไร้โภชนาการเพื่อลดความสามารถในการเจริญพันธุ์ของตนเอง" },
+                    { key: "C", text_en: "Consulting a health professional to choose a suitable, safe birth control method (การคุมกำเนิด).", text_th: "การปรึกษาแพทย์หรือผู้เชี่ยวชาญเพื่อเลือกและใช้วิธีคุมกำเนิดที่ปลอดภัยและมีประสิทธิภาพเหมาะสม" },
+                    { key: "D", text_en: "Seeking traditional magic spells to block fertility factors.", text_th: "การทำพิธีกรรมทางไสยศาสตร์เพื่อควบคุมพฤติกรรมทางเพศและความสมบูรณ์พันธุ์" }
+                ],
+                correct: "C",
+                explanation_en: "Step 3 of slide 4 dictates choosing a suitable contraceptive method under clinical consultation when pregnancy is not yet desired, ensuring intentional parenthood.",
+                explanation_th: "ขั้นตอนที่ 3 ของสไลด์ที่ 4 คือปรึกษาแพทย์และเลือกวิธีคุมกำเนิดที่เหมาะสมกับความต้องการในการชะลอการมีบุตร"
+            },
+            {
+                id: 18,
+                section: 2,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Pregnancy Physiology",
+                question_en: "Which of the following describes the correct order of fetal development in the uterus?",
+                question_th: "ข้อใดเรียงลำดับขั้นตอนพัฒนาการของสิ่งมีชีวิตในครรภ์มดลูกได้อย่างถูกต้องตามหลักสรีรวิทยา",
+                options: [
+                    { key: "A", text_en: "Fetus → Sperm cell → Embryo", text_th: "ทารกในครรภ์ → เซลล์อสุจิ → ตัวอ่อนระยะแรก" },
+                    { key: "B", text_en: "Fertilized Egg (Zygote) → Embryo → Fetus", text_th: "ไข่ที่ปฏิสนธิแล้ว (Zygote) → ตัวอ่อนระยะแรก (Embryo) → ทารกเป็นตัว (Fetus)" },
+                    { key: "C", text_en: "Embryo → Fetus → Egg Cell Only", text_th: "ตัวอ่อนระยะแรก → ทารกเป็นตัว → เซลล์ไข่สตรีอย่างเดียว" },
+                    { key: "D", text_en: "Fetus → Fertilized Egg → Placental Membrane", text_th: "ทารกเป็นตัว → ไข่ที่ปฏิสนธิแล้ว → รกและถุงน้ำคร่ำ" }
+                ],
+                correct: "B",
+                explanation_en: "Conception begins with a fertilized egg (zygote), which rapidly divides to form an embryo, eventually progressing into a recognizable fetus with developing organs.",
+                explanation_th: "การเจริญเติบโตในครรภ์เริ่มจากไข่ที่ปฏิสนธิ พัฒนาไปเป็นตัวอ่อนระยะเอ็มบริโอ (สัปดาห์ที่ 1-8) แล้วจึงเป็นทารกฟีตัสที่มีอวัยวะครบถ้วน"
+            },
+            {
+                id: 19,
+                section: 2,
+                bloom: "Analyzing",
+                ksa: "Attitudes",
+                competency: "Critical Analysis",
+                topic: "Family Planning",
+                question_en: "Why is a 'Medical Checkup Before Marriage' (การตรวจสุขภาพก่อนแต่งงาน) considered a high-responsibility behavioral choice for future parents?",
+                question_th: "ทำไม 'การตรวจสุขภาพก่อนแต่งงาน' จึงจัดเป็นพฤติกรรมที่มีความรับผิดชอบอย่างสูงสำหรับผู้ที่จะเป็นพ่อแม่ในอนาคต",
+                options: [
+                    { key: "A", text_en: "It legally validates the financial investments made in wedding events.", text_th: "เพื่อเป็นเอกสารอ้างอิงยืนยันการใช้จ่ายเงินในการจัดเลี้ยงพิธีมงคลสมรส" },
+                    { key: "B", text_en: "It allows detection of asymptomatic genetic diseases (like Thalassemia traits) or viral infections, preventing transmitting life-threatening conditions to offspring.", text_th: "เพื่อประเมินความเสี่ยงและคัดกรองพาหะโรคทางพันธุกรรม (เช่น ธาลัสซีเมียแฝง) หรือการติดเชื้อเงียบ ซึ่งช่วยลดความเสี่ยงในการส่งต่อโรคร้ายแรงไปยังทารก" },
+                    { key: "C", text_en: "It is required to obtain basic driver licenses in Southeast Asian countries.", text_th: "เนื่องจากเป็นเงื่อนไขพื้นฐานในการขอทำใบอนุญาตขับขี่ในกลุ่มอาเซียน" },
+                    { key: "D", text_en: "It guarantees that the couple will never have any common arguments.", text_th: "เพื่อเป็นหลักประกันว่าครอบครัวจะไม่มีความขัดแย้งส่วนตัวในชีวิตคู่" }
+                ],
+                correct: "B",
+                explanation_en: "Asymptomatic carriers of genetic traits like Thalassemia or infections like HIV may transmit severe diseases. Checking early prevents family health crises.",
+                explanation_th: "การตรวจก่อนแต่งงานทำให้รู้สถานะสุขภาพและป้องกันการแพร่เชื้อหรือโรคเลือดจางธาลัสซีเมียที่อาจเกิดกับลูกได้ล่วงหน้า"
+            },
+            {
+                id: 20,
+                section: 2,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Family Planning",
+                question_en: "In family planning, proper 'birth spacing' (การเว้นระยะการมีบุตร) is medically recommended to preserve the mother's health. What is the standard recommended recovery window for a mother's body between births?",
+                question_th: "ในการวางแผนครอบครัว การเว้นระยะห่างมีบุตรเป็นสิ่งสำคัญสำหรับการฟื้นตัวของร่างกายผู้เป็นแม่ ทางการแพทย์แนะนำให้เว้นระยะห่างอย่างน้อยกี่ปี",
+                options: [
+                    { key: "A", text_en: "At least 2 to 3 years.", text_th: "อย่างน้อย 2 ถึง 3 ปี" },
+                    { key: "B", text_en: "No longer than 3 weeks.", text_th: "ห้ามทิ้งระยะนานเกิน 3 สัปดาห์" },
+                    { key: "C", text_en: "Exactly 10 years.", text_th: "สิบปีเต็มพอดี" },
+                    { key: "D", text_en: "Less than 2 months to minimize maternal age factors.", text_th: "น้อยกว่า 2 เดือนเพื่อประหยัดเวลาและอ้างอิงอายุผู้เป็นแม่" }
+                ],
+                correct: "A",
+                explanation_en: "A birth spacing gap of 2-3 years allows the mother's nutritional reserves (iron, calcium, folate) to replenish fully, reducing preterm delivery and low birth weight risks.",
+                explanation_th: "การเว้นระยะ 2-3 ปี ช่วยให้แม่ได้สะสมแร่ธาตุสารอาหารกลับมา และลดการคลอดทารกที่มีน้ำหนักต่ำกว่าเกณฑ์"
+            },
+
+            // ================= SECTION 3: PRENATAL CARE & MATERNAL HEALTH (21-30) =================
+            {
+                id: 21,
+                section: 3,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Prenatal Care",
+                question_en: "According to Slide 8, when is the ideal window to confirm a pregnancy and initiate Prenatal Care (ฝากครรภ์)?",
+                question_th: "อิงตามคำแนะนำหลักในสไลด์ที่ 8 ช่วงเวลาที่เหมาะสมที่สุดในการยืนยันสิทธิ์และทำการ 'ฝากครรภ์' คือช่วงใด",
+                options: [
+                    { key: "A", text_en: "Best done within the first 8 weeks.", text_th: "ควรทำอย่างยิ่งภายใน 8 สัปดาห์แรกของการตั้งครรภ์" },
+                    { key: "B", text_en: "Only after active labor pains begin at the hospital gates.", text_th: "เฉพาะเมื่อรู้สึกปวดท้องใกล้คลอดที่ประตูห้องคลอดโรงพยาบาลแล้วเท่านั้น" },
+                    { key: "C", text_en: "At exactly 36 weeks of developmental cycle.", text_th: "เมื่อครรภ์มีอายุครบสัปดาห์ที่ 36 พอดี" },
+                    { key: "D", text_en: "In the final third trimester after baby items are packed.", text_th: "ในช่วงไตรมาสสุดท้ายหลังจากที่เตรียมกระเป๋าคลอดเรียบร้อยแล้ว" }
+                ],
+                correct: "A",
+                explanation_en: "Early prenatal care, ideally in the first 8 weeks, gives access to essential clinical vitamins (like folic acid), early screens for abnormalities, and dietary instruction.",
+                explanation_th: "สไลด์หน้า 8 แนะนำให้ฝากครรภ์เร็วที่สุดใน 8 สัปดาห์แรกเพื่อความปลอดภัยและการรับสารอาหารสำคัญอย่างโฟลิก"
+            },
+            {
+                id: 22,
+                section: 3,
+                bloom: "Applying",
+                ksa: "Skills",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Maternal Health Stages",
+                question_en: "A pregnant mother experiences heavy bleeding and sudden abdominal pain. Which action represents the most responsible safety protocol?",
+                question_th: "หากหญิงตั้งครรภ์มีอาการมีเลือดออกทางช่องคลอดและปวดท้องน้อยอย่างรุนแรง พฤติกรรมใดแสดงออกถึงการป้องกันความเสี่ยงที่ถูกต้องที่สุด",
+                options: [
+                    { key: "A", text_en: "Wait until the next scheduled routine monthly prenatal visit.", text_th: "นอนพักผ่อนเฉยๆ เพื่อรอนัดตรวจครรภ์ตามปกติในรอบเดือนถัดไป" },
+                    { key: "B", text_en: "Self-medicate with high-dose traditional pain-relieving herbs.", text_th: "ซื้อยาสมุนไพรพื้นบ้านปริมาณสูงมารับประทานเพื่อลดอาการปวด" },
+                    { key: "C", text_en: "Seek emergency clinical care immediately to screen for potential miscarriage or complications.", text_th: "รีบไปพบแพทย์แผนกฉุกเฉยในโรงพยาบาลทันทีเพื่อตรวจอาการเสี่ยงแท้งบุตรหรือภาวะแทรกซ้อน" },
+                    { key: "D", text_en: "Perform core exercises to strengthen lower muscles.", text_th: "ออกกำลังกายเน้นกล้ามเนื้อหน้าท้องเพื่อสร้างความแข็งแรงของผนังมดลูก" }
+                ],
+                correct: "C",
+                explanation_en: "Sudden bleeding or severe cramping during pregnancy are warning signs of serious complications (like miscarriage or ectopic pregnancy) requiring immediate clinical assessment.",
+                explanation_th: "อาการเลือดออกและปวดครรภ์เฉียบพลันเป็นสัญญาณเตือนการแท้งบุตรหรืออันตราย ร้องขอการตรวจรักษาเร่งด่วนในโรงพยาบาลทันที"
+            },
+            {
+                id: 23,
+                section: 3,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Prenatal Care",
+                question_en: "What clinical document should a pregnant mother bring to every prenatal appointment, as advised in Slide 8?",
+                question_th: "ตามที่ระบุในข้อแนะนำสไลด์ที่ 8 เอกสารสำคัญทางคลินิกใดที่หญิงตั้งครรภ์ต้องนำไปยื่นต่อแพทย์ในทุกครั้งที่เข้ารับการตรวจครรภ์",
+                options: [
+                    { key: "A", text_en: "The mother-and-child handbook (สมุดบันทึกสุขภาพแม่และเด็ก).", text_th: "สมุดบันทึกสุขภาพแม่และเด็ก (สมุดสีชมพู)" },
+                    { key: "B", text_en: "Her high school academic transcript report cards.", text_th: "เอกสารแสดงผลการเรียนและผลการสอบชั้นมัธยมศึกษา" },
+                    { key: "C", text_en: "The original deed to the family's residential home.", text_th: "โฉนดที่ดินตัวจริงของบ้านพักอาศัยของครอบครัว" },
+                    { key: "D", text_en: "Her employer's business tax registration certifications.", text_th: "ใบรับรองการเสียภาษีเงินได้นิติบุคคลจากบริษัทที่ทำงาน" }
+                ],
+                correct: "A",
+                explanation_en: "The mother-and-child health book tracks fetal growth parameters, blood pressure logs, screening results, and maternal metrics for healthcare consistency.",
+                explanation_th: "สมุดสีชมพูหรือสมุดบันทึกสุขภาพเป็นเครื่องมือสำคัญในการติดตามสุขภาพแม่ ยาที่รับประทาน และตารางฉีดวัคซีน"
+            },
+            {
+                id: 24,
+                section: 3,
+                bloom: "Analyzing",
+                ksa: "Skills",
+                competency: "Scientific Reasoning",
+                topic: "Maternal Health Stages",
+                question_en: "Why do prenatal checkups shift from monthly visits in early pregnancy to weekly visits closer to the estimated delivery date?",
+                question_th: "ทำไมตารางการตรวจครรภ์จึงเปลี่ยนจากการตรวจแบบเดือนละครั้งในระยะแรกเริ่ม ไปเป็นการตรวจแบบถี่ยิบรายสัปดาห์เมื่อใกล้ถึงกำหนดคลอด",
+                options: [
+                    { key: "A", text_en: "To assist the family with general hospital parking validation paperwork.", text_th: "เพื่อช่วยอำนวยความสะดวกในการจัดสรรบัตรจอดรถฟรีของโรงพยาบาล" },
+                    { key: "B", text_en: "To closely monitor late-stage risk indicators like gestational hypertension, rapid changes in fetal position, and signs of labor onset.", text_th: "เพื่อเฝ้าระวังความผิดปกติเฉียบพลันช่วงท้าย เช่น ความดันโลหิตสูงเฉียบพลัน ครรภ์เป็นพิษ ท่าของเด็ก และการส่งสัญญาณเตรียมคลอด" },
+                    { key: "C", text_en: "To replace physical exercises with repetitive hospital corridor walking drills.", text_th: "เพื่อช่วยทดแทนการออกกำลังกายด้วยการเดินตามโถงทางเดินของโรงพยาบาล" },
+                    { key: "D", text_en: "Because fetal red blood cells self-destruct entirely every 7 days.", text_th: "เนื่องจากเม็ดเลือดแดงของทารกจะสลายตัวไปเองในทุกๆ เจ็ดวัน" }
+                ],
+                correct: "B",
+                explanation_en: "Late third-trimester risks, including preeclampsia, placental degradation, and breech presentations, require frequent, sometimes weekly, clinical evaluation to ensure safe delivery.",
+                explanation_th: "การนัดตรวจถี่ขึ้นในช่วงใกล้คลอดช่วยป้องภัยคุกคาม เช่น ครรภ์เป็นพิษ ถุงน้ำคร่ำแตก หรือสายสะดือพันคอเด็ก"
+            },
+            {
+                id: 25,
+                section: 3,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Maternal Health Stages",
+                question_en: "Slide 5 and Slide 13 highlight key postpartum actions. What critical healthcare event should occur for the baby during the postpartum stage (หลังคลอด)?",
+                question_th: "สไลด์หน้า 5 และ 13 เน้นพฤติกรรมดูแลหลังคลอดที่จำเป็น การดูแลทางการแพทย์ที่สำคัญที่สุดประการหนึ่งต่อตัวทารกในช่วงนี้คืออะไร",
+                options: [
+                    { key: "A", text_en: "Immediate enrollment in intensive language reading courses.", text_th: "การเข้าศึกษาในคอร์สภาษาและการอ่านตั้งแต่วัยแรกเกิดทันที" },
+                    { key: "B", text_en: "Baby vaccinations on schedule (ฉีดวัคซีนตามกำหนด) and regular developmental checkups.", text_th: "การพาทารกไปฉีดวัคซีนป้องกันโรคตามรอบตารางกำหนดและการตรวจคัดกรองพัฒนาการ" },
+                    { key: "C", text_en: "Adding solid, coarse food proteins to the baby's feeding schedule at day 3.", text_th: "การป้อนกล้วยบดหรือโปรตีนหยาบให้ทารกในวันที่ 3 หลังคลอด" },
+                    { key: "D", text_en: "Restricting all outdoor exposure for the first five years.", text_th: "การจำกัดขอบเขตไม่ให้เด็กทารกออกไปสัมผัสสิ่งแวดล้อมนอกบ้านเป็นเวลา 5 ปี" }
+                ],
+                correct: "B",
+                explanation_en: "Postpartum infant protocols require keeping up with essential vaccination timelines (like BCG, Hepatitis B) and tracking primary growth indicators.",
+                explanation_th: "สุขภาพเด็กระยะหลังคลอดต้องการการเสริมภูมิคุ้มกันด้วยวัคซีนพื้นฐานและการประเมินสัดส่วนการเจริญเติบโตสม่ำเสมอ"
+            },
+            {
+                id: 26,
+                section: 3,
+                bloom: "Applying",
+                ksa: "Skills",
+                competency: "Scientific Reasoning",
+                topic: "Maternal Health Stages",
+                question_en: "A postpartum mother is considering feeding options. Why is exclusive breastfeeding strongly recommended for the first 6 months of an infant's life?",
+                question_th: "คุณแม่หลังคลอดกำลังเลือกวิธีป้อนอาหารเด็ก ทำไมโภชนาการด้วย 'น้ำนมแม่' เพียงอย่างเดียวจึงเป็นสิ่งที่เหมาะสมที่สุดในระยะ 6 เดือนแรก",
+                options: [
+                    { key: "A", text_en: "Because formula products damage baby digestive tissue permanently.", text_th: "เพราะนมผงสำเร็จรูปจะทำลายเนื้อเยื่อกระเพาะของเด็กอย่างถาวร" },
+                    { key: "B", text_en: "Because breastmilk contains vital antibodies, provides perfect nutritional ratios, and strengthens psychological bonding.", text_th: "เพราะน้ำนมแม่มีภูมิคุ้มกันตามธรรมชาติ (ภูมิต้านทานโรค) มีสารอาหารครบถ้วนตามหลักสรีรวิทยา และช่วยสร้างสายใยความอบอุ่นแม่-ลูก" },
+                    { key: "C", text_en: "Because breastfeeding prevents all future childhood respiratory illnesses.", text_th: "เพราะการให้นมแม่ป้องกันไม่ให้ทารกเกิดโรคระบบทางเดินหายใจตลอดไป" },
+                    { key: "D", text_en: "Because it prevents the infant from gaining physical weight.", text_th: "เพราะน้ำนมแม่ช่วยป้องกันไม่ให้ทารกมีน้ำหนักตัวเพิ่มขึ้น" }
+                ],
+                correct: "B",
+                explanation_en: "Breast milk delivers critical immunoglobulins, matches infant digestion abilities, transfers passive immunity, and strengthens the psychological connection between mother and child.",
+                explanation_th: "นมแม่มีสารอาหารย่อยง่ายและภูมิคุ้มกันที่กระตุ้นความแข็งแรงของอวัยวะและปกป้องทางเดินอาหารจากแบคทีเรีย"
+            },
+            {
+                id: 27,
+                section: 3,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Maternal Health Stages",
+                question_en: "Which behavior is highly recommended for preparing a successful 'hospital bag' (เตรียมคลอด) in the third trimester?",
+                question_th: "การเตรียมพร้อมพฤติกรรมในหัวข้อ 'เตรียมตัวคลอด' (Hospital Bag Prep) ช่วงไตรมาส 3 ข้อใดเป็นตัวเลือกที่ดีและปลอดภัยที่สุด",
+                options: [
+                    { key: "A", text_en: "Packing non-prescription medications and heavy solid foods.", text_th: "จัดเตรียมยาปฏิชีวนะต่างถิ่นและอาหารโปรตีนหนักเข้ากระเป๋าฉุกเฉินด้วยตนเอง" },
+                    { key: "B", text_en: "Preparing personal identification papers, the maternal health book, infant baby wear, and clinical emergency contacts in advance.", text_th: "การจัดเตรียมเอกสารระบุตัวตน สมุดฝากครรภ์ ชุดเสื้อผ้าสำหรับทารก และบันทึกเบอร์ติดต่อฉุกเฉินของสถานพยาบาลล่วงหน้า" },
+                    { key: "C", text_en: "Carrying high amounts of valuable jewelry to show staff.", text_th: "การพกเครื่องประดับและอัญมณีราคาแพงไปโรงพยาบาลในวันคลอด" },
+                    { key: "D", text_en: "Waiting until amniotic liquid completely ruptures before choosing a hospital.", text_th: "การรอให้น้ำคร่ำแตกไหลออกมาก่อนจึงเริ่มเลือกค้นหารายชื่อโรงพยาบาลปลายทาง" }
+                ],
+                correct: "B",
+                explanation_en: "Preparation reduces anxiety. Key items include parental identification, medical logs, essential clean newborn clothing, and contact numbers of midwives or clinical centers.",
+                explanation_th: "การจัดกระเป๋าคลอดล่วงหน้าประกอบด้วย สมุดฝากครรภ์ บัตรประชาชน เสื้อผ้าสะอาดสำหรับทารกแรกเกิด และข้อมูลติดต่อโรงพยาบาล"
+            },
+            {
+                id: 28,
+                section: 3,
+                bloom: "Analyzing",
+                ksa: "Attitudes",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Maternal Health Stages",
+                question_en: "If a postpartum mother experiences severe, persistent sadness, extreme fatigue, and difficulty bonding with her newborn, what is the most appropriate action for her partner?",
+                question_th: "หากแม่หลังคลอดมีอาการซึมเศร้าอย่างรุนแรง เหนื่อยล้าผิดปกติ และมีอาการต่อต้านไม่ยอมให้นมหรือโอบกอดลูก พฤติกรรมที่เหมาะสมที่สุดที่คู่สมรสควรทำคืออะไร",
+                options: [
+                    { key: "A", text_en: "Tell her to ignore her emotions and work harder on household chores.", text_th: "บอกให้เธอมองข้ามอารมณ์เหล่านี้ไปเสียแล้วก้มหน้าทำงานบ้านให้หนักขึ้น" },
+                    { key: "B", text_en: "Acknowledge the signs of postpartum depression (ภาวะซึมเศร้าหลังคลอด) and schedule an immediate clinical consultation with a doctor.", text_th: "สังเกตเห็นสัญญาณของภาวะซึมเศร้าหลังคลอดและรีบนำเธอไปพบจิตแพทย์หรือแพทย์ผู้เชี่ยวชาญทันที" },
+                    { key: "C", text_en: "Leave her isolated in a dark room until her bad temper resolves.", text_th: "ปล่อยให้อยู่โดดเดี่ยวในห้องมืดจนกว่าอารมณ์ฉุนเฉียวจะหายไปเอง" },
+                    { key: "D", text_en: "Purchase synthetic energy drinks to cure her fatigue.", text_th: "ซื้อเครื่องดื่มชูกำลังสังเคราะห์มาให้ดื่มทดแทนการนอนหลับ" }
+                ],
+                correct: "B",
+                explanation_en: "Postpartum depression is a physiological condition linked with sudden hormone drops. Professional clinical counseling is necessary, and supportive partners are crucial.",
+                explanation_th: "ภาวะซึมเศร้าหลังคลอดเกิดจากการเหวี่ยงตกลงอย่างรวดเร็วของฮอร์โมนหลังคลอด ต้องการความเข้าใจและการบำบัดทางการแพทย์"
+            },
+            {
+                id: 29,
+                section: 3,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Maternal Health Stages",
+                question_en: "What diagnostic tool is used by doctors during regular prenatal visits to confirm fetal viability and monitor structural organ development?",
+                question_th: "เครื่องมือตรวจวินิจฉัยทางการแพทย์ข้อใดที่นิยมใช้ในทุกรอบนัดเพื่อยืนยันการเต้นของหัวใจและภาพพัฒนาการทางร่างกายของทารก",
+                options: [
+                    { key: "A", text_en: "Standard Electrocardiogram (ECG) on the baby's scalp directly.", text_th: "การตรวจคลื่นไฟฟ้าหัวใจโดยตรงผ่านบริเวณหนังศีรษะทารก" },
+                    { key: "B", text_en: "Magnetic Resonance Imaging (MRI) scan daily.", text_th: "การตรวจด้วยคลื่นแม่เหล็กไฟฟ้าความเข้มข้นสูง (MRI) ทุกวัน" },
+                    { key: "C", text_en: "Ultrasound Examination (การตรวจอัลตราซาวด์).", text_th: "การตรวจด้วยเครื่องอัลตราซาวด์ (Ultrasound)" },
+                    { key: "D", text_en: "Manual surgical exploration of uterine tissue monthly.", text_th: "การผ่าตัดเปิดช่องท้องเพื่อเข้าไปตรวจสอบพัฒนาการทารกในมดลูกรายเดือน" }
+                ],
+                correct: "C",
+                explanation_en: "As shown in the slide 7 image, ultrasound imaging uses safe high-frequency sound waves to capture images of the fetus, confirm implantation location, and monitor organ growth safely.",
+                explanation_th: "การตรวจอัลตราซาวด์ใช้คลื่นเสียงความถี่สูงสะท้อนกลับมาเป็นภาพ ไม่เป็นอันตรายต่อทารก เพื่อระบุการเจริญเติบโตและอายุครรภ์"
+            },
+            {
+                id: 30,
+                section: 3,
+                bloom: "Analyzing",
+                ksa: "Attitudes",
+                competency: "Critical Analysis",
+                topic: "Maternal Health Stages",
+                question_en: "Why is self-prescribing medication during pregnancy classified as an extremely high-risk behavior?",
+                question_th: "ทำไมพฤติกรรมการ 'ซื้อยารับประทานเอง' ระหว่างตั้งครรภ์จึงจัดเป็นความเสี่ยงระดับอันตรายร้ายแรงอย่างยิ่งต่อมารดาและทารก",
+                options: [
+                    { key: "A", text_en: "Because most commercial drugs increase maternal athletic flexibility too quickly.", text_th: "เพราะยาเชิงพาณิชย์เกือบทุกประเภทจะไปกระตุ้นความยืดหยุ่นของกล้ามเนื้อเร็วเกินไป" },
+                    { key: "B", text_en: "Because many chemical compounds cross the placental barrier and cause severe genetic/fetal malformations or miscarriage.", text_th: "เพราะสารเคมีในยาสามารถซึมผ่านระบบรกเข้าสู่ทารกได้โดยตรง ก่อให้เกิดความพิการแต่กำเนิดหรือเหนี่ยวนำให้แท้งบุตร" },
+                    { key: "C", text_en: "Because medications always cause the pregnant mother's skin to darken.", text_th: "เพราะการกินยาจะทำให้สีผิวของมารดาตั้งครรภ์มีความเข้มเพิ่มขึ้นเสมอ" },
+                    { key: "D", text_en: "Because it reduces overall blood pressure levels down to absolute zero.", text_th: "เพราะจะลดความดันโลหิตของมารดาลงไปจนเหลือศูนย์ทันที" }
+                ],
+                correct: "B",
+                explanation_en: "Many drugs are teratogenic (cause birth defects) because they cross the placenta. Always consult a doctor before taking any medication during pregnancy.",
+                explanation_th: "สารออกฤทธิ์ในยาหลายประเภทเป็นอันตรายต่อตัวอ่อนในครรภ์โดยตรง สามารถเหนี่ยวนำให้เกิดความพิการทางกายรุนแรงได้"
+            },
+
+            // ================= SECTION 4: TERATOGENS & RISK FACTORS (31-40) =================
+            {
+                id: 31,
+                section: 4,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Risk Factors (Substances)",
+                question_en: "According to Slide 9, what is the risk of alcohol exposure during pregnancy, and what is the safest level of alcohol consumption for a pregnant mother?",
+                question_th: "ตามข้อมูลที่ระบุในสไลด์ที่ 9 การดื่มแอลกอฮอล์ขณะตั้งครรภ์ส่งผลต่อทารกอย่างไร และการดื่มในปริมาณใดถือว่าปลอดภัยที่สุด",
+                options: [
+                    { key: "A", text_en: "One glass of wine per week is perfectly safe for nerve growth.", text_th: "ไวน์แดงสัปดาห์ละ 1 แก้ว ถือว่าปลอดภัยและช่วยบำรุงหัวใจทารก" },
+                    { key: "B", text_en: "Alcohol is absorbed rapidly and crosses the placenta; ZERO alcohol is the only safe level.", text_th: "แอลกอฮอล์จะถูกดูดซึมเร็วมากและซึมผ่านรกเข้าไปทำลายทารกโดยตรง ดังนั้น ระดับที่ปลอดภัยที่สุดคือการงดดื่มโดยสิ้นเชิง (ZERO alcohol)" },
+                    { key: "C", text_en: "Consuming low-alcohol beer is beneficial to build baby immune barriers.", text_th: "การดื่มเบียร์ที่มีแอลกอฮอล์ต่ำเป็นประโยชน์ในการเสริมสร้างภูมิคุ้มกันให้ลูก" },
+                    { key: "D", text_en: "Alcohol does not cross the placenta, so there is zero risk to the baby.", text_th: "แอลกอฮอล์ไม่สามารถผ่านผนังรกได้ จึงไม่มีข้อจำกัดใดๆ ในสรีรวิทยาการตั้งครรภ์" }
+                ],
+                correct: "B",
+                explanation_en: "Alcohol passes directly to the fetus through the placenta. It can cause Fetal Alcohol Syndrome (FAS), nerve damage, and intellectual disabilities. No amount is safe.",
+                explanation_th: "แอลกอฮอล์แพร่สู่ตัวอ่อนทางรกได้เร็วมาก ทำลายเซลล์สมองและระบบประสาทของลูกอย่างถาวร จึงต้องไม่มีการดื่มเลยตลอดตั้งครรภ์"
+            },
+            {
+                id: 32,
+                section: 4,
+                bloom: "Analyzing",
+                ksa: "Attitudes",
+                competency: "Critical Analysis",
+                topic: "Risk Factors (Substances)",
+                question_en: "Slide 9 mentions secondhand smoke is harmful. If a pregnant mother's partner refuses to stop smoking near her, what risks are they elevating for the unborn baby?",
+                question_th: "สไลด์หน้า 9 ระบุว่าควันบุหรี่มือสองเป็นอันตราย หากสามีของหญิงตั้งครรภ์ยังคงสูบบุหรี่ในบ้าน ทารกในครรภ์จะมีอันตรายเพิ่มขึ้นในเรื่องใดบ้าง",
+                options: [
+                    { key: "A", text_en: "Sudden acceleration in physical height markers.", text_th: "ส่วนสูงของทารกจะเพิ่มขึ้นเร็วกว่าเกณฑ์มาตรฐานปกติ" },
+                    { key: "B", text_en: "Miscarriage, preterm birth, low birth weight, and future infant asthma or SIDS.", text_th: "การแท้งบุตร การคลอดก่อนกำหนด น้ำหนักแรกเกิดต่ำ โรคหอบหืดในเด็ก และภาวะทารกเสียชีวิตเฉียบพลัน (SIDS)" },
+                    { key: "C", text_en: "Complete immunity against airborne bacterial infections.", text_th: "การสร้างระบบคุ้มกันสมบูรณ์แบบไม่ติดเชื้อไวรัสทางเดินหายใจตลอดไป" },
+                    { key: "D", text_en: "Severe dental caries inside the maternal tissue only.", text_th: "อาการฟันผุรุนแรงเฉพาะบนเนื้อเยื่อเหงือกของมารดาเท่านั้น" }
+                ],
+                correct: "B",
+                explanation_en: "Secondhand smoke delivers carbon monoxide and nicotine to the mother's blood, restricting fetal oxygen supply, which increases risk of SIDS and breathing issues.",
+                explanation_th: "สารพิษนิโคตินและคาร์บอนมอนอกไซด์จากควันบุหรี่จะลดการไหลเวียนออกซิเจนผ่านรก นำไปสู่การแท้ง คลอดก่อนกำหนด และปอดทารกทำงานไม่สมบูรณ์"
+            },
+            {
+                id: 33,
+                section: 4,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Infections & Diseases",
+                question_en: "Which infection during pregnancy is associated with causing severe birth defects like congenital deafness, blindness, and heart defects in the newborn if contracted in the first trimester?",
+                question_th: "การติดเชื้อไวรัสใดในไตรมาสแรกที่ส่งผลเสียรุนแรงต่อทารกในครรภ์ ก่อให้เกิดหูหนวกแต่กำเนิด ตาบอด และหัวใจพิการ",
+                options: [
+                    { key: "A", text_en: "Common influenza virus.", text_th: "เชื้อไวรัสไข้หวัดใหญ่ทั่วไป" },
+                    { key: "B", text_en: "German Measles (หัดเยอรมัน / Rubella).", text_th: "โรคหัดเยอรมัน (German measles / Rubella)" },
+                    { key: "C", text_en: "Basic food-poisoning bacterial cells.", text_th: "เชื้อแบคทีเรียที่ทำให้เกิดอาหารเป็นพิษทั่วไป" },
+                    { key: "D", text_en: "Yeast infection of mucosal lining.", text_th: "การติดเชื้อราทั่วไปบริเวณผิวหนังด้านนอก" }
+                ],
+                correct: "B",
+                explanation_en: "As shown in Slide 11, Rubella (German Measles) infection during early pregnancy damages fetal organs, leading to Congenital Rubella Syndrome (deafness, cataracts, and heart anomalies).",
+                explanation_th: "หัดเยอรมันสามารถแทรกซึมเข้าทำลายเซลล์ระบบอวัยวะที่กำลังสร้างของตัวอ่อน ส่งผลให้เด็กพิการ ตาบอด หรือหูหนวกแต่กำเนิด"
+            },
+            {
+                id: 34,
+                section: 4,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Infections & Diseases",
+                question_en: "Toxoplasmosis (โรคท็อกโซพลาสโมซิส) is listed in Slide 11 as a dangerous infection that can cause brain and eye damage. How is this infection primarily contracted?",
+                question_th: "โรคท็อกโซพลาสโมซิส (Toxoplasmosis) ในสไลด์หน้า 11 อาจส่งผลให้สมองและดวงตาทารกถูกทำลาย เชื้อดังกล่าวติดต่อสู่หญิงตั้งครรภ์ผ่านช่องทางใดเป็นหลัก",
+                options: [
+                    { key: "A", text_en: "By walking outdoors during wet rainstorms without a head cover.", text_th: "การเดินตากฝนโดยไม่สวมหมวกคลุมศีรษะ" },
+                    { key: "B", text_en: "Contact with cat feces in litter boxes or consuming undercooked meat contaminated with parasite cysts.", text_th: "การสัมผัสหรือทำความสะอาดกระบะทรายมูลแมวที่ปนเปื้อน หรือการรับประทานเนื้อสัตว์กึ่งดิบกึ่งสุกที่มีพยาธิ" },
+                    { key: "C", text_en: "Using public swimming pools containing high chlorine purification.", text_th: "การว่ายน้ำในสระสาธารณะที่มีสารคลอรีนเข้มข้นสูง" },
+                    { key: "D", text_en: "Prolonged exposure to high-frequency radio waves or mobile devices.", text_th: "การใช้อุปกรณ์สื่อสารเคลื่อนที่หรือรับคลื่นวิทยุความถี่สูงเป็นเวลานาน" }
+                ],
+                correct: "B",
+                explanation_en: "Toxoplasmosis is caused by a parasite found in cat feces and raw meats. Pregnant women should avoid cleaning cat litter boxes and never consume raw meats.",
+                explanation_th: "พยาธิเซลล์เดียวดังกล่าวจะขยายพันธุ์ในลำไส้แมวและปนเปื้อนออกมากับอึแมว รวมถึงในเนื้อดิบ คุณแม่ตั้งครรภ์จึงควรเลี่ยงพฤติกรรมเสี่ยงนี้"
+            },
+            {
+                id: 35,
+                section: 4,
+                bloom: "Applying",
+                ksa: "Skills",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Infections & Diseases",
+                question_en: "A pregnant mother is diagnosed with Gestational Diabetes (เบาหวานขณะตั้งครรภ์). What clinical advice should she follow to prevent delivery complications?",
+                question_th: "หากหญิงตั้งครรภ์ได้รับการวินิจฉัยว่าเป็น 'โรคเบาหวานขณะตั้งครรภ์' เธอควรปฏิบัติตนตามคำแนะนำทางการแพทย์ข้อใดเพื่อป้องกันอันตราย",
+                options: [
+                    { key: "A", text_en: "Consume high-glucose sweet beverages to counteract maternal insulin.", text_th: "ดื่มเครื่องดื่มที่มีน้ำตาลสูงเพิ่มขึ้นเพื่อชดเชยอินซูลินของร่างกาย" },
+                    { key: "B", text_en: "Undergo strict dietary control of carbohydrates and sugars, monitor blood glucose levels, and engage in light exercise under doctor's supervision.", text_th: "การควบคุมปริมาณคาร์โบไฮเดรตและน้ำตาลในอาหารอย่างเคร่งครัด ตรวจวัดระดับน้ำตาลในเลือด และออกกำลังกายเบาๆ ภายใต้คำแนะนำของแพทย์" },
+                    { key: "C", text_en: "Completely cease all carbohydrate intake and limit water to 200ml per day.", text_th: "งดเว้นอาหารกลุ่มแป้งโดยเด็ดขาดและจำกัดการดื่มน้ำไม่เกินวันละ 200 มิลลิลิตร" },
+                    { key: "D", text_en: "Increase fast-food intake to boost overall fat levels.", text_th: "เพิ่มการรับประทานอาหารฟาสต์ฟู้ดเพื่อเพิ่มปริมาณไขมันสะสมในชั้นผิว" }
+                ],
+                correct: "B",
+                explanation_en: "Gestational diabetes can cause fetal macrosomia (abnormally large baby), making birth difficult and increasing postpartum neonatal risks. Careful blood sugar monitoring is essential.",
+                explanation_th: "เบาหวานระหว่างตั้งครรภ์อาจกระตุ้นให้ทารกตัวโตผิดปกติ คลอดติดไหล่ และมีภาวะน้ำตาลต่ำเฉียบพลันหลังคลอด จึงต้องคุมอาหารแป้งน้ำตาลให้ดี"
+            },
+            {
+                id: 36,
+                section: 4,
+                bloom: "Analyzing",
+                ksa: "Skills",
+                competency: "Scientific Reasoning",
+                topic: "Infections & Diseases",
+                question_en: "Gestational Hypertension (ความดันโลหิตสูงขณะตั้งครรภ์) can progress into Preeclampsia (ครรภ์เป็นพิษ). What severe symptom indicates a medical emergency that requires immediate hospitalization?",
+                question_th: "ภาวะความดันโลหิตสูงขณะตั้งครรภ์อาจลุกลามรุนแรงจนกลายเป็น 'ครรภ์เป็นพิษ' (Preeclampsia) อาการเตือนระดับวิกฤตข้อใดที่ต้องนำส่งโรงพยาบาลฉุกเฉินทันที",
+                options: [
+                    { key: "A", text_en: "Mild localized itching on the arms.", text_th: "อาการคันเล็กน้อยเฉพาะจุดบริเวณหน้าแข้งหรือแขน" },
+                    { key: "B", text_en: "Sudden severe headache, blurred vision, rapid facial/hand swelling, and protein in the urine.", text_th: "อาการปวดศีรษะรุนแรงเฉียบพลัน ตาพร่ามัว มีการบวมน้ำอย่างรวดเร็วที่ใบหน้าและมือ และการตรวจพบโปรตีนรั่วปนมากับปัสสาวะ" },
+                    { key: "C", text_en: "Increased appetite for spicy localized foods.", text_th: "ความอยากรับประทานอาหารรสจัดหรือรสเผ็ดเพิ่มขึ้นกว่าปกติ" },
+                    { key: "D", text_en: "Slight decrease in sleeping hours.", text_th: "การนอนหลับสั้นลงเล็กน้อยในช่วงกลางคืน" }
+                ],
+                correct: "B",
+                explanation_en: "Preeclampsia is marked by high blood pressure, protein in urine, and edema. Left untreated, it can lead to seizures (eclampsia) and organ damage for both mother and fetus.",
+                explanation_th: "ครรภ์เป็นพิษคุกคามชีวิตแม่และลูกจากอาการหลอดเลือดสมองแตก ไตวาย และทารกขาดอากาศ สังเกตจากบวมน้ำ หน้ามืด และปวดขมับรุนแรง"
+            },
+            {
+                id: 37,
+                section: 4,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Infections & Diseases",
+                question_en: "Slide 11 lists Anemia (โรคโลหิตจาง). Why is checking and correcting anemia critical during prenatal visits?",
+                question_th: "สไลด์หน้า 11 ระบุถึง 'โรคโลหิตจาง' (Anemia) ทำไมการตรวจพบและเสริมธาตุเหล็กเพื่อรักษาโรคโลหิตจางจึงสำคัญอย่างยิ่งในหญิงตั้งครรภ์",
+                options: [
+                    { key: "A", text_en: "Because anemia causes maternal muscle cell duplication.", text_th: "เนื่องจากภาวะโลหิตจางกระตุ้นการแบ่งตัวของเซลล์กล้ามเนื้อแม่" },
+                    { key: "B", text_en: "To prevent maternal oxygen deprivation, extreme fatigue, fetal low birth weight, and severe postpartum bleeding risks.", text_th: "เพื่อป้องกันภาวะขาดออกซิเจนของร่างกายมารดาและทารก ป้องกันความอ่อนเพลียรุนแรง ป้องกันทารกแรกเกิดน้ำหนักต่ำกว่าเกณฑ์ และลดความเสี่ยงตกเลือดหลังคลอด" },
+                    { key: "C", text_en: "To legally validate blood bank donations in public hospitals.", text_th: "เพื่อเป็นการเพิ่มยอดบริจาคโลหิตตามโควตาในสถานพยาบาลของรัฐ" },
+                    { key: "D", text_en: "Because anemia cures gestational diabetes naturally.", text_th: "เนื่องจากภาวะโลหิตจางจะช่วยรักษาโรคเบาหวานขณะตั้งครรภ์ได้เองตามธรรมชาติ" }
+                ],
+                correct: "B",
+                explanation_en: "Anemic mothers have lower hemoglobin levels, which restricts oxygen transfer to the fetus. It elevates preterm labor risk and leaves the mother weak during delivery bleeding.",
+                explanation_th: "ธาตุเหล็กเป็นสารประกอบสร้างฮีโมโกลบินในเม็ดเลือดแดงเพื่อขนส่งออกซิเจนไปสู่สมองลูก การขาดธาตุเหล็กทำให้คลอดก่อนกำหนดและบีบให้หัวใจแม่ทำงานหนัก"
+            },
+            {
+                id: 38,
+                section: 4,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Risk Factors (Surroundings)",
+                question_en: "Which environmental factor listed in Slide 10 is critical for preventing physical injury and ensuring fetal protection during pregnancy?",
+                question_th: "ปัจจัยทางสภาพแวดล้อมข้อใดในสไลด์หน้า 10 ที่มีความสำคัญต่อการป้องกันการบาดเจ็บทางกายและส่งเสริมความปลอดภัยรอบตัวของสตรีมีครรภ์",
+                options: [
+                    { key: "A", text_en: "Living in high-rise buildings near structural antennas.", text_th: "การอยู่อาศัยบนอาคารสูงใกล้กับเสาสัญญาณส่งสัญญาณวิทยุ" },
+                    { key: "B", text_en: "Accident Prevention (การป้องกันอุบัติเหตุ) like slips, falls, and wearing proper seatbelts.", text_th: "การป้องกันอุบัติเหตุ (Accident Prevention) เช่น ป้องกันการลื่นล้ม การตกจากที่สูง และการสวมเข็มขัดนิรภัยสำหรับคนท้องที่เหมาะสม" },
+                    { key: "C", text_en: "Avoiding all physical steps inside buildings.", text_th: "การหลีกเลี่ยงการขึ้นบันไดทุกประเภทภายในอาคาร" },
+                    { key: "D", text_en: "Increasing overall weightlifting targets.", text_th: "การเพิ่มเป้าหมายในการออกกำลังกายยกน้ำหนักขนาดใหญ่ขึ้น" }
+                ],
+                correct: "B",
+                explanation_en: "Physical trauma, slips, or vehicle accidents can lead to placental abruption (placenta separating from uterine wall), resulting in dangerous bleeding and fetal demise.",
+                explanation_th: "การลื่นล้มหรืออุบัติเหตุทางรถยนต์ช่วงตั้งครรภ์อาจส่งผลให้รกลอกตัวก่อนกำหนด ทำให้ตกเลือดรุนแรงและสูญเสียทารกได้ง่าย"
+            },
+            {
+                id: 39,
+                section: 4,
+                bloom: "Analyzing",
+                ksa: "Attitudes",
+                competency: "Scientific Reasoning",
+                topic: "Infections & Diseases",
+                question_en: "A pregnant mother contracts Malaria (ไข้มาลาเรีย) during travel. According to slide 11, what are the primary threats of malaria to her pregnancy?",
+                question_th: "หญิงตั้งครรภ์ติดเชื้อไข้มาลาเรียจากการเดินทางท่องเที่ยว ตามข้อมูลสไลด์ที่ 11 ข้อใดคือภัยคุกคามโดยตรงของโรคมาลาเรียต่อการตั้งครรภ์",
+                options: [
+                    { key: "A", text_en: "Developmental cardiac hypertrophy only in the father.", text_th: "การเหนี่ยวนำให้หัวใจห้องล่างของพ่อโตผิดปกติเพียงอย่างเดียว" },
+                    { key: "B", text_en: "Destruction of maternal red blood cells, placenta infection, severe anemia, fetal low birth weight, and stillbirth.", text_th: "การทำลายเม็ดเลือดแดงของแม่ การติดเชื้อที่รก เกิดภาวะโลหิตจางรุนแรง ทารกมีน้ำหนักต่ำผิดปกติ หรือทารกเสียชีวิตในครรภ์" },
+                    { key: "C", text_en: "Direct bacterial transfer to the skin of other household relatives.", text_th: "การส่งผ่านเชื้อแบคทีเรียสู่ชั้นผิวหนังของสมาชิกคนอื่นในครอบครัวโดยตรง" },
+                    { key: "D", text_en: "An immediate genetic cure for maternal heart diseases.", text_th: "การกระตุ้นการรักษาโรคหัวใจแต่กำเนิดของแม่ในทันที" }
+                ],
+                correct: "B",
+                explanation_en: "Malaria parasites sequester inside placental blood vessels, preventing proper nutrient and oxygen exchange, leading directly to fetal starvation, growth restriction, and demise.",
+                explanation_th: "เชื้อมาลาเรียทำลายเม็ดเลือดแดงอย่างรวดเร็วและอุดตันเส้นเลือดรก รบกวนการส่งต่ออาหารทำให้ทารกขาดแคลนและอาจแท้งบุตรได้"
+            },
+            {
+                id: 40,
+                section: 4,
+                bloom: "Applying",
+                ksa: "Skills",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Risk Factors (Substances)",
+                question_en: "If a pregnant woman is diagnosed with a bacterial infection, which action regarding antibiotics represents a safe healthcare protocol?",
+                question_th: "หากตรวจพบว่าหญิงตั้งครรภ์มีการติดเชื้อแบคทีเรีย การปฏิบัติเกี่ยวกับ 'ยาปฏิชีวนะ' ข้อใดถูกต้องและปลอดภัยที่สุด",
+                options: [
+                    { key: "A", text_en: "Take leftover antibiotics stored in the household cabinet.", text_th: "รับประทานยาแก้อักเสบหรือยาปฏิชีวนะที่เหลือค้างอยู่ในตู้ยาที่บ้าน" },
+                    { key: "B", text_en: "Take only specific antibiotics prescribed by her obstetrician, adhering strictly to the dosage instructions.", text_th: "ใช้ยาปฏิชีวนะเฉพาะกลุ่มที่แพทย์ผู้ดูแลครรภ์เป็นผู้สั่งจ่ายให้เท่านั้น และปฏิบัติตามคำสั่งการใช้ยาอย่างเคร่งครัด" },
+                    { key: "C", text_en: "Double the dosage to kill the bacteria twice as fast.", text_th: "เพิ่มขนาดยาเป็นสองเท่าเพื่อให้เชื้อแบคทีเรียถูกทำลายเร็วขึ้น" },
+                    { key: "D", text_en: "Avoid all medical care and apply traditional skin heat-packs.", text_th: "หลีกเลี่ยงยาทุกประเภทแล้วหันไปประคบร้อนบริเวณผิวหนังหน้าท้องแทน" }
+                ],
+                correct: "B",
+                explanation_en: "Some antibiotics (like tetracyclines) are highly toxic to fetal bone and dental structures. Only take obstetrician-approved, safe antibiotic alternatives under professional guidance.",
+                explanation_th: "ยาปฏิชีวนะบางกลุ่มมีฤทธิ์ยับยั้งการเจริญเติบโตของกระดูกและฟันทารก จึงห้ามซื้อยาปฏิชีวนะกินเองเด็ดขาด ต้องให้สูตินรีแพทย์สั่งเท่านั้น"
+            },
+
+            // ================= SECTION 5: SOCIO-ECONOMIC ANALYSIS & TEENAGE PREGNANCY (41-45) =================
+            {
+                id: 41,
+                section: 5,
+                bloom: "Remembering",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Adolescent Pregnancy",
+                question_en: "According to current national health statistics in slide 12, approximately what percentage of Thai girls aged 15-19 experience adolescent pregnancy?",
+                question_th: "สถิติระบบสุขภาพแห่งชาติในสไลด์หน้า 12 ระบุว่า มีเด็กหญิงไทยช่วงอายุ 15-19 ปี ประมาณกี่เปอร์เซ็นต์ที่เผชิญการตั้งครรภ์ในวัยรุ่น",
+                options: [
+                    { key: "A", text_en: "Approximately 7%.", text_th: "ประมาณร้อยละ 7 (7%)" },
+                    { key: "B", text_en: "Over 85%.", text_th: "มากกว่าร้อยละ 85 (85%)" },
+                    { key: "C", text_en: "Less than 0.1%.", text_th: "ต่ำกว่าร้อยละ 0.1 (0.1%)" },
+                    { key: "D", text_en: "Exactly 50%.", text_th: "ครึ่งหนึ่งพอดี (50%)" }
+                ],
+                correct: "A",
+                explanation_en: "Adolescent pregnancy in Thailand stands around 7%, showing a strong need for active reproductive health systems, adolescent support, and comprehensive sex education.",
+                explanation_th: "อัตราการตั้งครรภ์ของวัยรุ่นไทยอยู่ที่ราวๆ ร้อยละ 7 ซึ่งสะท้อนถึงความจำเป็นในการส่งเสริมความเข้าใจเรื่องสุขภาวะทางเพศในวัยเรียน"
+            },
+            {
+                id: 42,
+                section: 5,
+                bloom: "Understanding",
+                ksa: "Knowledge",
+                competency: "Scientific Reasoning",
+                topic: "Adolescent Pregnancy",
+                question_en: "Slide 12 states mothers under 15 face a '5x higher risk' of maternal complications compared to mothers aged 20-29. Biologically, why is this risk so extreme?",
+                question_th: "สไลด์ที่ 12 ระบุว่าแม่ที่อายุต่ำกว่า 15 ปี มีโอกาสเสียชีวิตหรือเกิดภาวะแทรกซ้อนสูงกว่ากลุ่มอายุ 20-29 ปี ถึง 5 เท่า ในทางชีววิทยาเป็นเพราะสาเหตุใด",
+                options: [
+                    { key: "A", text_en: "Because younger pelvic bone structures, blood vascular networks, and metabolic systems are still growing and structurally immature.", text_th: "เนื่องจากกระดูกเชิงกราน ระบบไหลเวียนเลือด และต่อมไร้ท่อของเด็กวัยนี้ยังพัฒนาไม่เต็มที่และยังเจริญเติบโตไม่พร้อมสำหรับการประคองครรภ์" },
+                    { key: "B", text_en: "Because girls under 15 are allergic to fetal tissue proteins.", text_th: "เพราะวัยรุ่นที่อายุต่ำกว่า 15 ปี มีความต้านทานและอาการแพ้โปรตีนของตัวอ่อนทารก" },
+                    { key: "C", text_en: "Because physical activity and sports training are too high in early high school.", text_th: "เนื่องจากระดับการออกกำลังกายและการเรียนพละศึกษามีความตึงเครียดมากเกินไป" },
+                    { key: "D", text_en: "Because younger livers cannot process basic calcium assets at all.", text_th: "เพราะตับของวัยเด็กไม่สามารถแปรรูปสารอาหารแคลเซียมเข้าระบบกระดูกได้เลย" }
+                ],
+                correct: "A",
+                explanation_en: "Early adolescent bodies are still using nutrients for their own structural growth. Their reproductive organs, vascular supply, and endocrine feedback systems are physically unready for pregnancy.",
+                explanation_th: "ทางสรีรวิทยา ร่างกายวัยรุ่นตอนต้นยังต้องใช้พลังงานพัฒนาโครงสร้างกระดูกและส่วนสูงของตนเอง อวัยวะจึงยังไม่เอื้อต่อการอุ้มท้อง"
+            },
+            {
+                id: 43,
+                section: 5,
+                bloom: "Applying",
+                ksa: "Skills",
+                competency: "Healthy Lifecycle Assessment",
+                topic: "Adolescent Pregnancy",
+                question_en: "If a high school peer discloses to you that they are facing an unplanned pregnancy and express deep fear, which action aligns with professional health recommendations?",
+                question_th: "หากเพื่อนสนิทในโรงเรียนระบายความลับกับคุณว่าเธอกำลัง 'ตั้งครรภ์โดยไม่พร้อม' และตื่นกลัว พฤติกรรมการช่วยเหลือที่ดีที่สุดคือข้อใด",
+                options: [
+                    { key: "A", text_en: "Advise her to keep it hidden, avoid all medical screening, and continue attending high-stress sports events.", text_th: "แนะนำให้ปิดบังเรื่องนี้เป็นความลับ เลี่ยงการฝากครรภ์ และออกไปใช้ชีวิตออกกำลังกายหนักตามปกติ" },
+                    { key: "B", text_en: "Recommend illegal abortion pills purchased online without checking clinical safety guidelines.", text_th: "จัดหาหรือแนะนำให้ซื้อยาสตรีหรือยายุติการตั้งครรภ์แบบเถื่อนจากอินเทอร์เน็ตมาลองใช้" },
+                    { key: "C", text_en: "Support her non-judgmentally, listen carefully, and help her contact a trusted school health counselor or official teenage counseling hotline (like 1663).", text_th: "รับฟังด้วยความเข้าใจ ไม่ตำหนิติเตียน และช่วยประสานงานติดต่อครูแนะแนว แพทย์ หรือสายด่วนให้คำปรึกษาการตั้งครรภ์ไม่พร้อม (เช่น 1663)" },
+                    { key: "D", text_en: "Publish her story across social media platforms to gather public comments.", text_th: "นำเรื่องราวและข้อมูลสุขภาพของเพื่อนไปเปิดเผยลงบนอินเทอร์เน็ตเพื่อระดมความคิดเห็นจากสังคม" }
+                ],
+                correct: "C",
+                explanation_en: "Supportive pathways for pregnant teens include providing psychological safety, avoiding unauthorized medication, and connecting them to professional medical and legal support like Thailand's 1663 hotline.",
+                explanation_th: "การช่วยเหลือที่มีประสิทธิภาพคือรักษาความลับ ให้ความรู้สึกปลอดภัย และแนะนำไปสู่การดูแลของแพทย์รวมถึงสายด่วนให้คำปรึกษา 1663"
+            },
+            {
+                id: 44,
+                section: 5,
+                bloom: "Analyzing",
+                ksa: "Attitudes",
+                competency: "Critical Analysis",
+                topic: "Adolescent Pregnancy",
+                question_en: "How does an unplanned adolescent pregnancy impact the long-term educational and socio-economic outcomes of a student, according to Slide 12?",
+                question_th: "ตามข้อมูลประเมินในสไลด์หน้า 12 ผลกระทบระยะยาวของการตั้งครรภ์ไม่พร้อมในวัยรุ่นต่ออนาคตทางการศึกษาและเศรษฐกิจสังคมคือข้อใด",
+                options: [
+                    { key: "A", text_en: "It guarantees an immediate scholarship to medical school.", text_th: "ช่วยเพิ่มโอกาสการได้รับทุนการศึกษาต่อในระดับมหาวิทยาลัยทันที" },
+                    { key: "B", text_en: "It often leads to interrupted education, reduced vocational options, and severe lifetime emotional and financial strain.", text_th: "มักนำไปสู่การหยุดเรียนชะงักงันทางการศึกษา ขาดโอกาสทางวิชาชีพ ความกดดันทางอารมณ์ และเป็นภาระทางการเงินตลอดชีวิต" },
+                    { key: "C", text_en: "It automatically enhances maternal commercial financial opportunities.", text_th: "ช่วยเพิ่มโอกาสในการเติบโตทางการเงินและการจ้างงานทันที" },
+                    { key: "D", text_en: "It has zero statistical effect on socioeconomic prosperity.", text_th: "ไม่มีความสัมพันธ์หรือส่งผลกระทบใดๆ ต่อสถานะทางสังคมและเศรษฐกิจ" }
+                ],
+                correct: "B",
+                explanation_en: "Young parents often drop out of school, leading to lower-income employment opportunities. This compounds financial difficulties and limits their future career growth.",
+                explanation_th: "การออกจากโรงเรียนกลางคันทำให้ขาดทักษะวิชาชีพ ส่งผลต่อความยากจนเรื้อรังและปัญหาสุขภาพจิตจากความเครียดสะสมในการหาเลี้ยงชีพ"
+            },
+            {
+                id: 45,
+                section: 5,
+                bloom: "Analyzing",
+                ksa: "Attitudes",
+                competency: "Critical Analysis",
+                topic: "Adolescent Pregnancy",
+                question_en: "Slide 12 states: 'Education is the strongest prevention.' Why is comprehensive education the most powerful shield against unplanned teenage pregnancies?",
+                question_th: "สไลด์ที่ 12 กล่าวว่า 'การศึกษาคือเกราะป้องกันที่แข็งแกร่งที่สุด' ทำไมการศึกษาและเพศศึกษาที่มีคุณภาพจึงเป็นทางออกที่ดีที่สุดในการยุติปัญหานี้",
+                options: [
+                    { key: "A", text_en: "Because reading books physically suppresses chemical hormone pathways in the body.", text_th: "เพราะการอ่านหนังสือเรียนส่งผลยับยั้งการผลิตฮอร์โมนเพศในร่างกายได้โดยตรง" },
+                    { key: "B", text_en: "Because it equips students with scientific knowledge of contraception, self-respect, communication skills to refuse peer pressure, and motivation for career goals.", text_th: "เพราะการศึกษาช่วยให้วัยรุ่นมีความรู้ทางวิทยาศาสตร์ด้านการคุมกำเนิดที่ถูกต้อง มีความภาคภูมิใจในตนเอง มีทักษะการปฏิเสธ และสร้างเป้าหมายอนาคตที่ชัดเจน" },
+                    { key: "C", text_en: "Because high schools enforce complete cellular lockdown of all students.", text_th: "เพราะโรงเรียนจะบังคับควบคุมพฤติกรรมและการสื่อสารผ่านมือถือของทุกคนตลอดยี่สิบสี่ชั่วโมง" },
+                    { key: "D", text_en: "Because educated teens are legally restricted from leaving their homes.", text_th: "เพราะวัยรุ่นที่ได้รับการศึกษาจะถูกห้ามออกจากเคหสถานตามกฎหมาย" }
+                ],
+                correct: "B",
+                explanation_en: "Education builds self-efficacy, understanding of biological consequences, critical reasoning, and negotiation skills to refuse unsafe relationships, promoting future orientation.",
+                explanation_th: "เยาวชนที่ได้รับเพศศึกษาและมีเป้าหมายชีวิตจะประเมินค่าตนเองสูงขึ้น มีวินัย และเลือกปกป้องตนเองจากความเสี่ยงทางเพศสัมพันธ์"
+            }
+        ];
+
+        // State Tracking variables for exam logic
+        let currentSection = 1;
+        const totalSections = 5;
+        const totalQuestions = 45;
+        let responses = {}; // Stores key-value pairings (questionId: "selected_key")
+        
+        let timerInterval = null;
+        let timeRemainingSeconds = 2400; // 40 minutes default
+        let isPaused = false;
+        let examSubmitted = false;
+
+        // Metadata on Sections
+        const sectionMetadata = {
+            1: {
+                title: "Section 1: Foundations of Reproductive Health",
+                desc: "Questions 1-10 focus on core definitions, the 5 dimensions of well-being, the 9 elements of reproductive health, and bilingual vocabulary."
+            },
+            2: {
+                title: "Section 2: Family Planning & Conception",
+                desc: "Questions 11-20 test understanding of the pre-marriage checkups, birth intervals, and sperm-egg biological dynamics."
+            },
+            3: {
+                title: "Section 3: Prenatal Care & Maternal Health",
+                desc: "Questions 21-30 assess clinical checkups, trimester health tracking, delivery preparation, and baby healthcare milestones."
+            },
+            4: {
+                title: "Section 4: Teratogens & Risk Factors",
+                desc: "Questions 31-40 examine risk factors: alcohol, smoking, illegal substances, and severe infections or pregnancy-related diseases."
+            },
+            5: {
+                title: "Section 5: Socio-economic Analysis & Teenage Pregnancy",
+                desc: "Questions 41-45 evaluate adolescent health, statistical complications, peer support protocols, and preventive education."
+            }
+        };
+
+        // Initialize Exam UI on load
+        window.onload = function() {
+            generateSectionTabs();
+            renderSection(1);
+            startCountdown();
+            updateProgress();
+        };
+
+        // Build elegant progress markers
+        function generateSectionTabs() {
+            const container = document.getElementById("section-tabs");
+            container.innerHTML = "";
+            for (let i = 1; i <= totalSections; i++) {
+                const btn = document.createElement("button");
+                btn.id = `tab-sec-${i}`;
+                btn.className = `px-3 py-1 text-xs md:text-sm border border-stone-300 rounded font-bold transition-all ${i === 1 ? 'bg-stone-800 text-white' : 'bg-white text-stone-700 hover:bg-stone-100'}`;
+                btn.innerText = `Sec ${i}`;
+                btn.onclick = () => { if (!examSubmitted) navigateToSection(i); };
+                container.appendChild(btn);
+            }
+        }
+
+        // Navigate via Tab buttons
+        function navigateToSection(secIndex) {
+            if (secIndex < 1 || secIndex > totalSections) return;
+            currentSection = secIndex;
+            renderSection(currentSection);
+            
+            // Highlight active tab
+            for (let i = 1; i <= totalSections; i++) {
+                const tab = document.getElementById(`tab-sec-${i}`);
+                if (tab) {
+                    if (i === currentSection) {
+                        tab.className = "px-3 py-1 text-xs md:text-sm border border-stone-800 rounded font-bold bg-stone-800 text-white transition-all";
+                    } else {
+                        tab.className = "px-3 py-1 text-xs md:text-sm border border-stone-300 rounded font-bold bg-white text-stone-700 hover:bg-stone-100 transition-all";
+                    }
+                }
+            }
+
+            // Adjust Footer Buttons
+            document.getElementById("prev-btn").style.display = currentSection === 1 ? "none" : "flex";
+            if (currentSection === totalSections) {
+                document.getElementById("next-btn").style.display = "none";
+                document.getElementById("submit-btn").style.display = "flex";
+            } else {
+                document.getElementById("next-btn").style.display = "flex";
+                document.getElementById("submit-btn").style.display = "none";
+            }
+        }
+
+        function nextSection() {
+            navigateToSection(currentSection + 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevSection() {
+            navigateToSection(currentSection - 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render questions belonging to designated section inside wizard
+        function renderSection(secId) {
+            // Update Text Displays
+            document.getElementById("section-title-display").innerText = sectionMetadata[secId].title;
+            document.getElementById("section-desc-display").innerText = sectionMetadata[secId].desc;
+
+            const container = document.getElementById("questions-container");
+            container.innerHTML = "";
+
+            const filteredQuestions = examQuestions.filter(q => q.section === secId);
+
+            filteredQuestions.forEach((q, idx) => {
+                const qCard = document.createElement("div");
+                qCard.className = "bg-white border border-stone-300 rounded shadow-sm p-6 space-y-4 hover:border-stone-400 transition-all";
+                
+                // Content construction
+                qCard.innerHTML = `
+                    <div class="flex justify-between items-start gap-4 border-b border-stone-100 pb-3">
+                        <div>
+                            <span class="inline-block bg-stone-800 text-stone-100 text-xs px-2.5 py-1 rounded-sm font-bold uppercase tracking-wider mb-2">Question ${q.id} of 45</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-indigo-50 text-indigo-800 text-[10px] px-2 py-0.5 rounded border border-indigo-200 uppercase font-semibold">Bloom's: ${q.bloom}</span>
+                                <span class="bg-emerald-50 text-emerald-800 text-[10px] px-2 py-0.5 rounded border border-emerald-200 uppercase font-semibold">K-S-A: ${q.ksa}</span>
+                                <span class="bg-amber-50 text-amber-800 text-[10px] px-2 py-0.5 rounded border border-amber-200 uppercase font-semibold">Skill: ${q.competency}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Texts -->
+                    <div class="space-y-2">
+                        <p class="text-lg font-bold text-slate-900 leading-snug">${q.question_en}</p>
+                        <p class="bilingual-subtext text-stone-600 font-medium italic">${q.question_th}</p>
+                    </div>
+
+                    <!-- Multiple Choice Radio Buttons -->
+                    <div class="grid grid-cols-1 gap-3 mt-4" id="options-group-${q.id}">
+                        ${q.options.map(opt => {
+                            const isSelected = responses[q.id] === opt.key;
+                            return `
+                                <div onclick="selectResponse(${q.id}, '${opt.key}')" id="opt-container-${q.id}-${opt.key}" class="flex items-start gap-3 p-3.5 border rounded cursor-pointer transition-all ${isSelected ? 'bg-stone-100 border-stone-800 shadow-sm ring-1 ring-stone-800' : 'bg-white border-stone-200 hover:bg-stone-50 hover:border-stone-300'}">
+                                    <div class="flex items-center h-5 mt-0.5">
+                                        <input type="radio" name="q-${q.id}" value="${opt.key}" ${isSelected ? 'checked' : ''} class="h-4.5 w-4.5 text-stone-800 focus:ring-stone-500 border-stone-300">
+                                    </div>
+                                    <div class="text-sm">
+                                        <p class="font-bold text-slate-800"><span class="font-mono text-stone-500 mr-1">${opt.key}.</span> ${opt.text_en}</p>
+                                        <p class="bilingual-subtext text-stone-500 mt-0.5 font-medium italic">${opt.text_th}</p>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                container.appendChild(qCard);
+            });
+        }
+
+        // Selection Controller
+        function selectResponse(qId, optionKey) {
+            if (examSubmitted) return;
+            responses[qId] = optionKey;
+            
+            // Visually clear other options in this question group
+            const q = examQuestions.find(item => item.id === qId);
+            q.options.forEach(opt => {
+                const box = document.getElementById(`opt-container-${qId}-${opt.key}`);
+                const radio = box.querySelector('input[type="radio"]');
+                if (opt.key === optionKey) {
+                    box.className = "flex items-start gap-3 p-3.5 border rounded cursor-pointer transition-all bg-stone-100 border-stone-800 shadow-sm ring-1 ring-stone-800";
+                    radio.checked = true;
+                } else {
+                    box.className = "flex items-start gap-3 p-3.5 border rounded cursor-pointer transition-all bg-white border-stone-200 hover:bg-stone-50 hover:border-stone-300";
+                    radio.checked = false;
+                }
+            });
+
+            updateProgress();
+        }
+
+        // Progress bar updates
+        function updateProgress() {
+            const completedCount = Object.keys(responses).length;
+            document.getElementById("progress-text").innerText = `${completedCount} / ${totalQuestions}`;
+            
+            const pct = (completedCount / totalQuestions) * 100;
+            document.getElementById("progress-bar").style.width = `${pct}%`;
+        }
+
+        // Countdown Timer Engine
+        function startCountdown() {
+            timerInterval = setInterval(() => {
+                if (isPaused) return;
+
+                timeRemainingSeconds--;
+                if (timeRemainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    triggerAutoSubmit();
+                }
+
+                const mins = Math.floor(timeRemainingSeconds / 60);
+                const secs = timeRemainingSeconds % 60;
+                document.getElementById("countdown-timer").innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                // Color alert when less than 5 mins remain
+                if (timeRemainingSeconds < 300) {
+                    document.getElementById("countdown-timer").className = "text-2xl font-mono font-bold text-red-600 animate-pulse";
+                }
+            }, 1000);
+        }
+
+        function togglePause() {
+            if (examSubmitted) return;
+            isPaused = !isPaused;
+            const btn = document.getElementById("pause-btn");
+            const modal = document.getElementById("modal-container");
+            const mTitle = document.getElementById("modal-title");
+            const mBody = document.getElementById("modal-body");
+            const mActions = document.getElementById("modal-actions");
+
+            if (isPaused) {
+                btn.innerText = "Resume";
+                btn.className = "bg-amber-600 hover:bg-amber-700 border border-amber-500 text-white px-3 py-2 rounded transition-colors text-sm font-semibold";
+                
+                // Lock screen UI
+                mTitle.innerText = "Examination Paused";
+                mBody.innerText = "The quiz has been temporarily paused. Your answers are safe. Click resume to continue working on your test paper.\n\nการสอบถูกพักไว้ชั่วคราว ข้อมูลของคุณถูกเซฟเรียบร้อยแล้ว กดปุ่มเพื่อสอบต่อ";
+                mActions.innerHTML = `<button onclick="togglePause()" class="bg-stone-800 hover:bg-stone-900 text-white px-6 py-2 rounded font-bold transition-all">Resume Exam</button>`;
+                modal.classList.remove("hidden");
+            } else {
+                btn.innerText = "Pause";
+                btn.className = "bg-stone-200 hover:bg-stone-300 border border-stone-400 text-stone-700 px-3 py-2 rounded transition-colors text-sm font-semibold";
+                modal.classList.add("hidden");
+            }
+        }
+
+        function triggerSubmitConfirmation() {
+            const completedCount = Object.keys(responses).length;
+            const modal = document.getElementById("modal-container");
+            const mTitle = document.getElementById("modal-title");
+            const mBody = document.getElementById("modal-body");
+            const mActions = document.getElementById("modal-actions");
+
+            if (completedCount < totalQuestions) {
+                mTitle.innerText = "Incomplete Exam / ยืนยันการส่งข้อสอบ";
+                mBody.innerText = `You have only completed ${completedCount} out of 45 questions. Are you sure you want to hand in your paper now?\n\nคุณยังไม่ได้ทำอีกจำนวน ${totalQuestions - completedCount} ข้อ ยืนยันที่จะส่งข้อสอบเลยหรือไม่`;
+            } else {
+                mTitle.innerText = "Confirm Submission / ยืนยันการส่งข้อสอบ";
+                mBody.innerText = "Are you sure you want to finish the exam and compile your Personalized Learning Diagnosis Report?\n\nคุณทำข้อสอบครบถ้วนเรียบร้อยแล้ว ยืนยันที่จะส่งข้อสอบเพื่อประมวลผลการสอบ";
+            }
+
+            mActions.innerHTML = `
+                <button onclick="closeModal()" class="bg-stone-200 hover:bg-stone-300 border text-stone-700 px-4 py-2 rounded font-bold transition-all">Go Back</button>
+                <button onclick="executeFinalSubmission()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2 rounded font-bold transition-all">Confirm Hand In</button>
+            `;
+            modal.classList.remove("hidden");
+        }
+
+        function triggerAutoSubmit() {
+            clearInterval(timerInterval);
+            const modal = document.getElementById("modal-container");
+            const mTitle = document.getElementById("modal-title");
+            const mBody = document.getElementById("modal-body");
+            const mActions = document.getElementById("modal-actions");
+
+            mTitle.innerText = "Time Expired / หมดเวลาการสอบ";
+            mBody.innerText = "The 40-minute duration has run out. Your exam sheet will now be automatically evaluated.\n\nหมดเวลาการสอบระบบกำลังประมวลผลสถิติของท่าน";
+            mActions.innerHTML = `<button onclick="executeFinalSubmission()" class="bg-stone-800 hover:bg-stone-900 text-white px-6 py-2 rounded font-bold">See Report</button>`;
+            modal.classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("modal-container").classList.add("hidden");
+        }
+
+        // Core Evaluation & Diagnostics Engine
+        function executeFinalSubmission() {
+            examSubmitted = true;
+            clearInterval(timerInterval);
+            closeModal();
+
+            // Set up user metadata
+            const nameIn = document.getElementById("student-name").value || "Anonymous Participant";
+            const idIn = document.getElementById("student-id").value || "N/A";
+            const classIn = document.getElementById("student-class").value || "Grade 9 Bilingual";
+
+            document.getElementById("report-name").innerText = nameIn;
+            document.getElementById("report-id").innerText = idIn;
+            document.getElementById("report-class").innerText = classIn;
+
+            // Calculate Elapsed Time
+            const timeElapsedSecs = 2400 - timeRemainingSeconds;
+            const elapsedMins = Math.floor(timeElapsedSecs / 60);
+            const elapsedSecs = timeElapsedSecs % 60;
+            document.getElementById("time-elapsed-display").innerText = `${elapsedMins.toString().padStart(2, '0')}:${elapsedSecs.toString().padStart(2, '0')}`;
+
+            // Initialize Counters
+            let totalCorrect = 0;
+            const subTopicStats = {
+                "Dimensions of Well-being": { correct: 0, total: 0 },
+                "Elements of Reproductive Health": { correct: 0, total: 0 },
+                "Adolescent Health": { correct: 0, total: 0 },
+                "Family Planning": { correct: 0, total: 0 },
+                "Pregnancy Physiology": { correct: 0, total: 0 },
+                "Prenatal Care": { correct: 0, total: 0 },
+                "Maternal Health Stages": { correct: 0, total: 0 },
+                "Risk Factors (Substances)": { correct: 0, total: 0 },
+                "Risk Factors (Surroundings)": { correct: 0, total: 0 },
+                "Infections & Diseases": { correct: 0, total: 0 },
+                "Adolescent Pregnancy": { correct: 0, total: 0 }
+            };
+
+            const ksaStats = {
+                "Knowledge": { correct: 0, total: 0 },
+                "Skills": { correct: 0, total: 0 },
+                "Attitudes": { correct: 0, total: 0 }
+            };
+
+            const competenceStats = {
+                "Critical Analysis": { correct: 0, total: 0 },
+                "Scientific Reasoning": { correct: 0, total: 0 },
+                "Healthy Lifecycle Assessment": { correct: 0, total: 0 }
+            };
+
+            // Grade questions one-by-one
+            examQuestions.forEach(q => {
+                const userChoice = responses[q.id] || "No Answer";
+                const isCorrect = userChoice === q.correct;
+                
+                if (isCorrect) totalCorrect++;
+
+                // Track subtopic stats
+                if (subTopicStats[q.topic]) {
+                    subTopicStats[q.topic].total++;
+                    if (isCorrect) subTopicStats[q.topic].correct++;
+                }
+                
+                // Track K-S-A stats
+                if (ksaStats[q.ksa]) {
+                    ksaStats[q.ksa].total++;
+                    if (isCorrect) ksaStats[q.ksa].correct++;
+                }
+
+                // Track Competencies
+                if (competenceStats[q.competency]) {
+                    competenceStats[q.competency].total++;
+                    if (isCorrect) competenceStats[q.competency].correct++;
+                }
+            });
+
+            // Populate Quantitative Displays
+            document.getElementById("score-display").innerText = `${totalCorrect} / 45`;
+            const finalPercent = Math.round((totalCorrect / 45) * 100);
+            document.getElementById("percentage-display").innerText = `${finalPercent}%`;
+
+            // Classification scoring matrix
+            let classificationText = "";
+            let classificationStyle = "";
+            if (finalPercent >= 85) {
+                classificationText = "Distinction / ยอดเยี่ยม";
+                classificationStyle = "text-emerald-700 text-3xl font-extrabold";
+            } else if (finalPercent >= 70) {
+                classificationText = "Merit / ดีมาก";
+                classificationStyle = "text-blue-700 text-3xl font-extrabold";
+            } else if (finalPercent >= 50) {
+                classificationText = "Satisfactory / ผ่านเกณฑ์";
+                classificationStyle = "text-amber-700 text-3xl font-extrabold";
+            } else {
+                classificationText = "Needs Support / ควรปรับปรุง";
+                classificationStyle = "text-rose-700 text-3xl font-extrabold";
+            }
+            const classWidget = document.getElementById("classification-display");
+            classWidget.innerText = classificationText;
+            classWidget.className = classificationStyle;
+
+            // Render Progress Bars for KSA
+            const pctK = ksaStats["Knowledge"].total > 0 ? Math.round((ksaStats["Knowledge"].correct / ksaStats["Knowledge"].total) * 100) : 0;
+            const pctS = ksaStats["Skills"].total > 0 ? Math.round((ksaStats["Skills"].correct / ksaStats["Skills"].total) * 100) : 0;
+            const pctA = ksaStats["Attitudes"].total > 0 ? Math.round((ksaStats["Attitudes"].correct / ksaStats["Attitudes"].total) * 100) : 0;
+
+            document.getElementById("bar-val-k").innerText = `${pctK}%`;
+            document.getElementById("bar-k").style.width = `${pctK}%`;
+            document.getElementById("bar-val-s").innerText = `${pctS}%`;
+            document.getElementById("bar-s").style.width = `${pctS}%`;
+            document.getElementById("bar-val-a").innerText = `${pctA}%`;
+            document.getElementById("bar-a").style.width = `${pctA}%`;
+
+            // Render Competency Bars
+            const pctCritical = competenceStats["Critical Analysis"].total > 0 ? Math.round((competenceStats["Critical Analysis"].correct / competenceStats["Critical Analysis"].total) * 100) : 0;
+            const pctSci = competenceStats["Scientific Reasoning"].total > 0 ? Math.round((competenceStats["Scientific Reasoning"].correct / competenceStats["Scientific Reasoning"].total) * 100) : 0;
+            const pctHealth = competenceStats["Healthy Lifecycle Assessment"].total > 0 ? Math.round((competenceStats["Healthy Lifecycle Assessment"].correct / competenceStats["Healthy Lifecycle Assessment"].total) * 100) : 0;
+
+            document.getElementById("bar-val-critical").innerText = `${pctCritical}%`;
+            document.getElementById("bar-critical").style.width = `${pctCritical}%`;
+            document.getElementById("bar-val-scientific").innerText = `${pctSci}%`;
+            document.getElementById("bar-scientific").style.width = `${pctSci}%`;
+            document.getElementById("bar-val-health").innerText = `${pctHealth}%`;
+            document.getElementById("bar-health").style.width = `${pctHealth}%`;
+
+            // Populate Table Row items dynamically
+            const tableBody = document.getElementById("topic-performance-rows");
+            tableBody.innerHTML = "";
+
+            Object.keys(subTopicStats).forEach(topicKey => {
+                const stat = subTopicStats[topicKey];
+                const topicPct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+                
+                let recommendation = "";
+                let colorClass = "";
+                if (topicPct >= 80) {
+                    recommendation = "Excellent concept mastery / เข้าใจเนื้อหาอย่างสมบูรณ์";
+                    colorClass = "bg-emerald-50 text-emerald-800 font-bold";
+                } else if (topicPct >= 50) {
+                    recommendation = "Review minor exceptions / ควรทบทวนจุดบกพร่องเล็กน้อย";
+                    colorClass = "bg-amber-50 text-amber-800 font-medium";
+                } else {
+                    recommendation = "Prioritize immediate study / ต้องรีบกลับไปทบทวนเร่งด่วน";
+                    colorClass = "bg-rose-50 text-rose-800 font-bold";
+                }
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td class="p-4 font-semibold text-stone-800">${topicKey}</td>
+                    <td class="p-4 text-center font-mono font-bold">${stat.correct} / ${stat.total}</td>
+                    <td class="p-4 text-center font-mono font-bold ${colorClass}">${topicPct}%</td>
+                    <td class="p-4 bilingual-subtext text-stone-600">${recommendation}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            // Write Qualitative Diagnoses based on student outcome scores
+            generateWrittenFeedback(pctK, pctS, pctA, pctCritical, pctSci, pctHealth);
+
+            // Hide Main Quiz and show Grading
+            document.querySelector("main").style.display = "none";
+            document.getElementById("pause-btn").style.display = "none";
+            document.getElementById("countdown-timer").parentElement.style.display = "none";
+            document.getElementById("grading-report-section").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Qualitative Diagnostic AI Mock Engine
+        function generateWrittenFeedback(k, s, a, crit, sci, hl) {
+            let strength = "";
+            let weakness = "";
+            let roadmap = "";
+
+            if (hl >= 70 && sci >= 70) {
+                strength = "Your metrics indicate robust scientific reasoning combined with excellent physiological awareness of prenatal milestones and clinical stages. You demonstrate strong capability to protect mother-child life metrics. (คุณมีความสามารถโดดเด่นด้านการประเมินวงจรชีวิตอนามัยแม่และเด็กและเข้าใจกลไกสรีรวิทยาเป็นอย่างดี)";
+            } else {
+                strength = "You display baseline understanding of fundamental terminologies across the five core dimensions of complete human wellness. (คุณมีทักษะพื้นฐานที่ดีในการแยกแยะนิยามและมิติสุขภาวะต่างๆ)";
+            }
+
+            if (k < 70) {
+                weakness += "Recall of specific biological indicators (e.g. rubella anomalies, toxoplasmosis sources, and gestational preeclampsia warnings) requires enhancement. ";
+            }
+            if (crit < 70) {
+                weakness += "Your analysis of high-risk substances, peer boundaries, and strategic family planning under pressure has visible development opportunities. ";
+            }
+            if (weakness === "") {
+                weakness = "No critical vulnerabilities found. Maintain your systematic analytical perspective across all reproductive health factors. (ไม่มีจุดบกพร่องเด่นชัด รักษามาตรฐานวินัยการวิเคราะห์คำถามเชิงลึกไว้ได้อย่างดีเยี่ยม)";
+            } else {
+                weakness = "Areas requiring study: " + weakness + " (จุดที่ต้องทบทวนเพิ่มเติม: ควรกระตุ้นการทำความเข้าใจชื่อวิทยาศาสตร์ของพาหะนำโรคติดต่อ สัญญาณครรภ์เป็นพิษ และการเปรียบเทียบปัจจัยเสี่ยงทางสังคม)";
+            }
+
+            // Roadmap Formulation
+            roadmap = "1. Devote 15 minutes of structured retrieval practice to Slide 9-11 (Risk Factors).\n" +
+                      "2. Solve real-world role-plays regarding teen counseling (Slide 12).\n" +
+                      "3. Formulate a comprehensive bilingual glossary of prenatal terms to master vocabulary.\n\n" +
+                      "(แผนการเรียนรู้: 1. แบ่งเวลา 15 นาทีทบทวนสไลด์ที่ 9-11 เรื่องผลกระทบของแบคทีเรียและยาเสพติดต่อครรภ์ 2. ศึกษากรณีศึกษาและแบบจำลองสายด่วนช่วยเหลือเพื่อน 3. เขียนสรุปจดบันทึกคำศัพท์สองภาษาเพื่อลดการจำสับสนระหว่างสอบ)";
+
+            document.getElementById("feedback-strengths").innerText = strength;
+            document.getElementById("feedback-weaknesses").innerText = weakness;
+            document.getElementById("feedback-roadmap").innerText = roadmap;
+        }
+
+        // Toggle detailed answer review panel
+        let showWrong = false;
+        function revealDetailedAnswers() {
+            showWrong = !showWrong;
+            const container = document.getElementById("detailed-answers-section");
+            const btn = document.getElementById("answers-toggle-btn");
+            const list = document.getElementById("wrong-answers-list");
+
+            if (showWrong) {
+                btn.innerText = "Hide Review Panel / ซ่อนข้อมูลรีวิว";
+                list.innerHTML = "";
+
+                examQuestions.forEach(q => {
+                    const userVal = responses[q.id] || "No Answer";
+                    const isCorrect = userVal === q.correct;
+
+                    const reviewBox = document.createElement("div");
+                    reviewBox.className = `p-5 border rounded ${isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}`;
+                    
+                    reviewBox.innerHTML = `
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-extrabold uppercase ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">Question ${q.id}: ${isCorrect ? 'Correct / ถูกต้อง' : 'Incorrect / ผิด'}</span>
+                            <span class="text-xs font-mono text-stone-500">Correct Answer: Key ${q.correct}</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800">${q.question_en}</p>
+                        <p class="bilingual-subtext text-xs text-stone-500 mt-1 italic">${q.question_th}</p>
+                        
+                        <div class="mt-3 text-xs space-y-1">
+                            <p class="font-semibold text-stone-600">Your Selection: <span class="font-bold text-stone-900">${userVal}</span></p>
+                            <p class="text-indigo-800 font-semibold mt-2">Explanation (EN): ${q.explanation_en}</p>
+                            <p class="bilingual-subtext text-indigo-700 mt-1">อธิบายเฉลย (TH): ${q.explanation_th}</p>
+                        </div>
+                    `;
+                    list.appendChild(reviewBox);
+                });
+
+                container.classList.remove("hidden");
+            } else {
+                btn.innerText = "Show Wrong Responses / ตรวจสอบความถูกต้องรายข้อ";
+                container.classList.add("hidden");
+            }
+        }
+    </script>
+</body>
+</html>
